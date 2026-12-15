@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brio — Apresentação · Alany Cruz</title>
+<meta name="description" content="Brio: sistema que organiza competições entre delegações, com notas dos jurados pelo celular, conduta com contestação e julgamento, e ranking ao vivo no telão.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Brio — competições com nota, conduta e ranking ao vivo">
+<meta property="og:description" content="Notas dos jurados pelo celular, conduta com contestação e julgamento, e ranking ao vivo no telão. Para jogos escolares, campeonatos entre secretarias, torneios entre empresas e outros eventos.">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Saira+Condensed:wght@800&family=Saira:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#121212;--sup:#1b1b1b;--sup2:#232323;--linha:#2e2e2e;--txt:#f2f2f2;--txt2:#a9a9a9;--verde:#1AFE09;--escuro:#191919}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'Saira',sans-serif;font-size:18px;line-height:1.6}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3,.num{font-family:'Saira Condensed',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+
+/* Topo */
+.barra{position:sticky;top:0;z-index:10;background:rgba(18,18,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.barra .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+/* Responsividade no padrão Nebularium: < 600 px celular, 600–959 px intermediária, ≥ 960 px computador; alvos de toque de 44 px */
+.voltar{text-decoration:none;font-weight:500;font-size:15px;color:var(--txt2);display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.voltar:hover{color:var(--txt)}
+.botao{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:16px;padding:12px 22px;border-radius:999px;border:2px solid var(--verde);transition:background .2s,color .2s,transform .2s}
+.botao.cheio{background:var(--verde);color:var(--escuro)}
+.botao.vazado{color:var(--txt)}
+.botao:hover{transform:translateY(-2px)}
+.botao.vazado:hover{background:var(--verde);color:var(--escuro)}
+.barra .botao{padding:8px 16px;font-size:14px;min-height:44px}
+.botao{min-height:44px}
+@media (max-width:599px){.voltar span{display:none}.barra .botao{padding:8px 14px}.acoes .botao{flex:1 1 100%;justify-content:center}}
+
+.abre{padding:clamp(48px,8vw,96px) 0 40px}
+.selo{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--txt2);border:1px solid var(--linha);border-radius:999px;padding:6px 16px 6px 10px;margin-bottom:28px}
+.df-ic{width:30px;height:auto}
+/* Nome da Deflagra na fonte do logo (Audiowide), com o D verde */
+.df{font-family:'Audiowide',sans-serif;font-weight:400;color:#fff;letter-spacing:.01em}
+.df i{font-style:normal;color:#8ced40}
+.marca{width:clamp(88px,10vw,120px);height:auto;margin:0}
+.abre h1{font-size:clamp(40px,6.4vw,84px);margin:18px 0 20px;max-width:980px}
+.abre h1 em{font-style:normal;color:var(--verde)}
+.abre p.lead{font-size:clamp(18px,2vw,22px);color:var(--txt2);max-width:780px;margin:0 0 32px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.nota{font-size:14px;color:var(--txt2);margin:14px 0 0}
+
+.vitrine{margin:56px 0 0;border:1px solid var(--linha);border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(26,254,9,.18)}
+.vitrine figcaption,.galeria figcaption{font-size:14px;color:var(--txt2);padding:12px 18px;background:var(--sup);border-top:1px solid var(--linha)}
+
+/* Seções */
+section{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--linha)}
+.rotulo{display:block;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--verde);margin-bottom:14px}
+section h2{font-size:clamp(32px,4.6vw,56px);margin:0 0 18px}
+section .intro{color:var(--txt2);max-width:780px;margin:0 0 40px}
+
+.eventos{list-style:none;margin:0 0 40px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.eventos li{font-weight:500;border:1px solid var(--linha);background:var(--sup);border-radius:999px;padding:8px 18px}
+
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 40px;font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:clamp(20px,2.6vw,30px);text-transform:uppercase}
+.formula span{background:var(--sup2);border-radius:12px;padding:8px 16px}
+.formula .menos{background:transparent;color:#ff5a4f;padding:8px 4px}
+.formula .mais{background:transparent;color:var(--txt2);padding:8px 4px}
+
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.numeros div{background:var(--sup);border:1px solid var(--linha);border-radius:16px;padding:22px}
+.num{display:block;font-size:44px;color:var(--verde);margin-bottom:6px}
+.numeros span{color:var(--txt2);font-size:16px}
+
+.cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.cartao{background:var(--sup);border:1px solid var(--linha);border-radius:16px;padding:26px}
+.cartao .ic{width:44px;height:44px;border-radius:12px;background:rgba(26,254,9,.12);color:var(--verde);display:grid;place-items:center;margin-bottom:18px}
+.cartao h3{font-size:26px;margin:0 0 10px}
+.cartao p{margin:0;color:var(--txt2);font-size:16px}
+
+.galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.galeria figure{margin:0;border:1px solid var(--linha);border-radius:16px;overflow:hidden;background:var(--sup);display:flex;flex-direction:column}
+.galeria img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.galeria .cel img{object-fit:contain;object-position:center top;background:var(--bg);padding-top:16px}
+.galeria figcaption{margin-top:auto}
+@media (max-width:599px){.galeria{grid-template-columns:1fr}}
+
+.papeis{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.papeis li{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:baseline;background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:18px 22px}
+.papeis b{font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:22px;text-transform:uppercase}
+.papeis span{color:var(--txt2);font-size:16px}
+@media (max-width:599px){.papeis li{grid-template-columns:1fr;gap:4px}}
+
+.fim{text-align:center}
+.fim h2{margin-bottom:24px}
+.fim .acoes{justify-content:center}
+footer{padding:32px 0;border-top:1px solid var(--linha);font-size:14px;color:var(--txt2)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="wrap">
+    <a class="voltar" href="../#projetos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Portfólio<span>&nbsp;de Alany Cruz</span></a>
+    <a class="botao vazado" href="https://briojogos.com.br" target="_blank" rel="noopener">Acessar o Brio</a>
+  </div>
+</header>
+
+<main>
+  <div class="abre">
+    <div class="wrap">
+      <span class="selo">Um projeto da <img class="df-ic" src="img/deflagra-icone.svg" alt=""><span class="df"><i>D</i>eflagra Tecnologia</span></span>
+      <img class="marca" src="img/logo.svg" alt="Logo do Brio">
+      <h1>Competições com nota, conduta e ranking <em>ao vivo</em>.</h1>
+      <p class="lead">O Brio organiza competições entre delegações do começo ao fim. Os jurados dão notas pelo celular durante as partidas, cada ocorrência de conduta passa por registro, contestação e julgamento, e o ranking aparece em tempo real para o público e no telão.</p>
+      <div class="acoes">
+        <a class="botao cheio" href="https://briojogos.com.br" target="_blank" rel="noopener">Acessar o Brio
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a class="botao vazado" href="#como-funciona">Como funciona</a>
+      </div>
+      <p class="nota">O acesso ao sistema é só para participantes convidados.</p>
+
+      <figure class="vitrine">
+        <img src="img/telao.png" alt="Modo telão do Brio: ranking das delegações com pontos de esporte, mobilização, torcida e identificação" width="1920" height="1080">
+        <figcaption>Modo telão: o ranking atualiza sozinho durante o evento. Dados fictícios de demonstração.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <span class="rotulo">Para qualquer evento</span>
+      <h2>Uma classificação que vai além do placar</h2>
+      <p class="intro">Em muitos eventos, a campeã não é só a equipe que vence mais partidas. A pontuação soma o desempenho esportivo com a participação da delegação, a torcida e a identidade visual, e desconta o que dá errado dentro e fora da quadra. O Brio faz essa conta do mesmo jeito para todas as delegações e deixa qualquer pessoa conferir de onde veio cada ponto. Serve para qualquer competição entre grupos:</p>
+      <ul class="eventos">
+        <li>Jogos escolares</li>
+        <li>Campeonatos entre secretarias</li>
+        <li>Torneios entre empresas</li>
+        <li>Gincanas e olimpíadas internas</li>
+        <li>Competições universitárias</li>
+      </ul>
+      <div class="formula" aria-label="Pontuação: esporte mais mobilização mais torcida mais identificação menos descontos de conduta">
+        <span>Esporte</span><span class="mais">+</span><span>Mobilização</span><span class="mais">+</span><span>Torcida</span><span class="mais">+</span><span>Identificação</span><span class="menos">− conduta</span>
+      </div>
+      <div class="numeros">
+        <div><span class="num">Vários eventos</span><span>numa mesma organização, cada um com as suas edições ano após ano.</span></div>
+        <div><span class="num">Critérios por edição</span><span>cada edição define como os jurados avaliam as delegações.</span></div>
+        <div><span class="num">5 perfis</span><span>de acesso, do público ao administrador.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <div class="wrap">
+      <span class="rotulo">Como funciona</span>
+      <h2>Do apito ao pódio</h2>
+      <p class="intro">Cada parte do sistema cuida de um momento do evento.</p>
+      <div class="cartoes">
+        <article class="cartao">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></div>
+          <h3>Notas pelo celular</h3>
+          <p>Durante a partida, cada jurado avalia o seu eixo direto do celular. A nota só pode ser dada com a disputa em andamento, e a organização acompanha quem já enviou.</p>
+        </article>
+        <article class="cartao">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></div>
+          <h3>Conduta com direito de defesa</h3>
+          <p>Ocorrências são registradas com fotos e documentos. A delegação pode contestar dentro do prazo do dia, e só depois disso a administração julga e aplica o desconto.</p>
+        </article>
+        <article class="cartao">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>Ranking ao vivo e telão</h3>
+          <p>Quando uma disputa termina, o ranking se recalcula sozinho. O público acompanha por um link aberto, e o modo telão mostra a classificação em tela grande.</p>
+        </article>
+        <article class="cartao">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+          <h3>Gestão e transparência</h3>
+          <p>Cadastro de delegações, edições, modalidades e competições, convites por e-mail para cada pessoa, publicação do resultado final e auditoria de tudo o que foi feito.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="rotulo">Telas</span>
+      <h2>Por dentro do sistema</h2>
+      <p class="intro">Tema escuro, pensado para uso em ginásio e à noite, com versão clara e layout que funciona no celular. Todas as telas abaixo usam um evento fictício de demonstração.</p>
+      <div class="galeria">
+        <figure>
+          <img src="img/inicio.png" alt="Tela inicial do Brio com a agenda do dia e a central de pendências" loading="lazy" width="1440" height="900">
+          <figcaption>Início: agenda das disputas do dia, situação de cada uma e o que ainda falta resolver.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/ranking.png" alt="Ranking público do Brio com a pontuação de cada delegação por eixo" loading="lazy" width="1440" height="900">
+          <figcaption>Ranking público: pontos por eixo, descontos de conduta e quem ficou fora da classificação, com o motivo.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/apuracao.png" alt="Tela de apuração do Brio para a administração publicar o resultado" loading="lazy" width="1440" height="900">
+          <figcaption>Apuração: a administração confere o resultado, compartilha os links e publica o resultado final.</figcaption>
+        </figure>
+        <figure class="cel">
+          <img src="img/ranking-celular.png" alt="Ranking do Brio no celular, com um cartão por delegação" loading="lazy" width="780" height="1688">
+          <figcaption>No celular: o mesmo ranking em cartões, para acompanhar da arquibancada.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="rotulo">Quem usa</span>
+      <h2>Cada pessoa vê o que precisa</h2>
+      <p class="intro">O acesso é por convite: a pessoa recebe um e-mail, cria a própria conta e entra já com o seu papel.</p>
+      <ul class="papeis">
+        <li><b>Público</b><span>Acompanha o ranking e o detalhe de cada delegação, sem precisar de login.</span></li>
+        <li><b>Chefe de delegação</b><span>Representa a delegação (uma escola, uma secretaria, uma equipe): vê as notas e as ocorrências dela e pode contestar uma ocorrência dentro do prazo.</span></li>
+        <li><b>Jurado</b><span>Dá as notas do seu eixo durante as disputas e registra ocorrências.</span></li>
+        <li><b>Staff</b><span>Cadastra delegações e disputas, inicia e encerra partidas, escala jurados e lança as medalhas.</span></li>
+        <li><b>Administrador</b><span>Julga as ocorrências, publica o resultado final e consulta a auditoria.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="fim">
+    <div class="wrap">
+      <h2>Quer ver mais do meu trabalho?</h2>
+      <div class="acoes">
+        <a class="botao cheio" href="../#projetos">Voltar ao portfólio</a>
+        <a class="botao vazado" href="../#contato">Falar comigo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Brio · um projeto da <span class="df"><i>D</i>eflagra Tecnologia</span></span>
+    <span>Apresentação por Alany Cruz</span>
+  </div>
+</footer>
+</body>
+</html>
