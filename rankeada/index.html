@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rankeada — Apresentação · Alany Cruz</title>
+<meta name="description" content="Rankeada: jogo de festa pelo celular. Em cada rodada uma pessoa monta um top 5 em segredo e a turma tenta adivinhar a ordem. Ganha quem conhece melhor a turma.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Rankeada — quem conhece a turma de verdade?">
+<meta property="og:description" content="Jogo de festa pelo celular: uma pessoa monta um top 5 em segredo e a turma tenta acertar a ordem. De 2 a 12 pessoas, sem cadastro e sem instalar nada.">
+<meta name="theme-color" content="#F2ECE1">
+<link rel="icon" href="img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@1,9..144,700&display=swap">
+<style>
+/* Visual do próprio jogo: papel bege, cartas claras com contorno escuro e sombra dura,
+   uma cor por posição e o coral como único destaque. */
+:root{--papel:#F2ECE1;--carta:#FFFDF8;--tinta:#17181F;--areia:#E5DDCF;--borda:#CFC6B5;--apagado:#5E5A52;
+  --coral:#E8664A;--coral-escuro:#993A27;--verde:#3F5A22;
+  --p1:#E8664A;--p2:#D9A631;--p3:#8FA35A;--p4:#3C8C8A;--p5:#8A4F7D;
+  --serifa:'Fraunces',Georgia,serif;--sombra:0 5px 0 var(--tinta)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:18px;line-height:1.6}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.02}
+.serifa{font-family:var(--serifa);font-style:italic;font-weight:700}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+/* Topo */
+.barra{position:sticky;top:0;z-index:10;background:rgba(242,236,225,.92);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--borda)}
+.barra .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
+.voltar{text-decoration:none;font-weight:500;font-size:15px;color:var(--apagado);display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.voltar:hover{color:var(--tinta)}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;padding:12px 24px;min-height:48px;border-radius:14px;border:1.5px solid var(--tinta);transition:transform .15s,box-shadow .15s}
+.botao.cheio{background:var(--tinta);color:var(--carta);box-shadow:0 5px 0 var(--coral)}
+.botao.vazado{background:var(--carta);box-shadow:var(--sombra)}
+.botao:hover{transform:translateY(-2px)}
+.botao:active{transform:translateY(3px);box-shadow:0 2px 0 var(--tinta)}
+.barra .botao{padding:8px 16px;font-size:15px;min-height:44px;box-shadow:0 3px 0 var(--coral)}
+@media (max-width:599px){.voltar span{display:none}.acoes .botao{flex:1 1 100%}}
+
+/* Abertura */
+.abre{padding:clamp(40px,7vw,80px) 0 40px}
+.abre .grade{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+@media (max-width:899px){.abre .grade{grid-template-columns:1fr}}
+.marca{display:flex;align-items:center;gap:14px}
+.marca .nome{font-family:var(--serifa);font-style:italic;font-weight:700;font-size:clamp(40px,5vw,56px);letter-spacing:-1px;line-height:1}
+.leque{position:relative;width:64px;height:52px;flex:none}
+.leque i{position:absolute;left:21px;top:2px;width:22px;height:32px;border-radius:5px;border:2px solid var(--tinta);transform-origin:50% 150%;
+  font-family:var(--serifa);font-style:italic;font-weight:700;font-size:15px;font-style:italic;display:grid;place-items:center}
+.leque i:nth-child(1){background:var(--p5);transform:rotate(32deg)}
+.leque i:nth-child(2){background:var(--p4);transform:rotate(16deg)}
+.leque i:nth-child(3){background:var(--p3)}
+.leque i:nth-child(4){background:var(--p2);transform:rotate(-16deg)}
+.leque i:nth-child(5){background:var(--p1);transform:rotate(-32deg)}
+.abre h1{font-size:clamp(42px,6.2vw,80px);margin:28px 0 20px}
+.abre h1 em{font-style:normal;color:var(--coral)}
+.abre p.lead{font-size:clamp(18px,2vw,21px);color:var(--apagado);max-width:600px;margin:0 0 30px}
+.acoes{display:flex;flex-wrap:wrap;gap:14px}
+
+/* Celulares */
+.cel{margin:0;border:1.5px solid var(--tinta);border-radius:28px;overflow:hidden;background:var(--papel);box-shadow:0 8px 0 var(--tinta)}
+.cel img{width:100%}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,18px);align-items:start}
+.trio .cel:nth-child(1){transform:rotate(-4deg) translateY(28px)}
+.trio .cel:nth-child(3){transform:rotate(4deg) translateY(28px)}
+.trio .cel:nth-child(2){position:relative;z-index:1}
+@media (max-width:899px){.trio{max-width:620px;margin:8px auto 30px}}
+
+/* Seções */
+section{padding:clamp(56px,8vw,96px) 0;border-top:1.5px solid var(--borda)}
+.rotulo{display:inline-block;font-size:15px;font-weight:700;background:var(--coral);color:var(--tinta);border-radius:6px;padding:4px 12px;transform:rotate(-2deg);margin-bottom:18px}
+section h2{font-size:clamp(34px,4.6vw,56px);margin:0 0 16px}
+section .intro{color:var(--apagado);max-width:760px;margin:0 0 40px}
+
+/* Passos: cartas com a cor da posição */
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:899px){.passos{grid-template-columns:1fr}}
+.passo{display:grid;grid-template-columns:64px 1fr;background:var(--carta);border:1.5px solid var(--tinta);border-radius:16px;overflow:hidden;box-shadow:var(--sombra)}
+.passo .n{display:grid;place-items:center;font-family:var(--serifa);font-style:italic;font-weight:700;font-size:38px;border-right:1.5px solid var(--tinta)}
+.passo div{padding:20px 22px}
+.passo h3{font-size:22px;margin:0 0 6px}
+.passo p{margin:0;color:var(--apagado);font-size:16px}
+
+/* Modos */
+.modos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.modo{background:var(--carta);border:1.5px solid var(--tinta);border-radius:16px;padding:24px;box-shadow:var(--sombra)}
+.modo .tipo{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--apagado);margin-bottom:8px}
+.modo h3{font-size:26px;margin:0 0 10px}
+.modo p{margin:0;color:var(--apagado);font-size:16px}
+.apostas{display:flex;gap:8px;margin-top:14px}
+.apostas span{flex:1;text-align:center;background:var(--areia);border:1.5px solid var(--borda);border-radius:10px;padding:6px 4px;font-size:14px;font-weight:700;line-height:1.25}
+.apostas span b{display:block;font-family:var(--serifa);font-style:italic;font-size:17px}
+.apostas span.alta{background:var(--coral);border-color:var(--tinta)}
+
+/* Galeria */
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,36px)}
+@media (max-width:899px){.galeria{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:599px){.galeria{grid-template-columns:1fr;max-width:380px;margin:0 auto}}
+.galeria figure{margin:0}
+.galeria figcaption{font-size:15px;color:var(--apagado);margin-top:18px}
+.galeria figcaption b{color:var(--tinta)}
+
+/* Feito com */
+.selos{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0;padding:0;list-style:none}
+.selos li{font-size:14px;font-weight:700;background:var(--areia);border-radius:999px;padding:6px 14px}
+
+.fim{text-align:center}
+.fim h2{margin-bottom:26px}
+.fim .acoes{justify-content:center}
+footer{padding:28px 0;border-top:1.5px solid var(--borda);font-size:14px;color:var(--apagado)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="wrap">
+    <a class="voltar" href="../#projetos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Portfólio<span>&nbsp;de Alany Cruz</span></a>
+    <a class="botao cheio" href="https://ca-rankeada.victoriousrock-06635135.brazilsouth.azurecontainerapps.io" target="_blank" rel="noopener">Jogar agora</a>
+  </div>
+</header>
+
+<main>
+  <div class="abre">
+    <div class="wrap grade">
+      <div>
+        <div class="marca"><span class="leque" aria-hidden="true"><i></i><i></i><i></i><i></i><i>1</i></span><span class="nome">Rankeada</span></div>
+        <h1>Quem conhece a turma <em>de verdade?</em></h1>
+        <p class="lead">Um jogo de festa pelo celular. Em cada rodada, uma pessoa monta um top 5 em segredo, do que mais gosta ao que menos gosta, e o resto da turma tenta adivinhar a ordem. Ganha quem conhece melhor os amigos.</p>
+        <div class="acoes">
+          <a class="botao cheio" href="https://ca-rankeada.victoriousrock-06635135.brazilsouth.azurecontainerapps.io" target="_blank" rel="noopener">Jogar agora
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          <a class="botao vazado" href="#como-funciona">Como funciona</a>
+        </div>
+      </div>
+      <div class="trio">
+        <figure class="cel"><img src="img/montar.png" alt="Tela do Rankeada em que a pessoa da vez põe cinco cartas na sua ordem" width="780" height="1688"></figure>
+        <figure class="cel"><img src="img/inicio.png" alt="Tela inicial do Rankeada: leque de cinco cartas coloridas e a pergunta Quem conhece a turma de verdade?" width="780" height="1688"></figure>
+        <figure class="cel"><img src="img/revelacao.png" alt="Revelação no Rankeada: as cartas viram uma a uma mostrando quem acertou cada posição" width="780" height="1688"></figure>
+      </div>
+    </div>
+  </div>
+
+  <section id="como-funciona">
+    <div class="wrap">
+      <span class="rotulo">Como funciona</span>
+      <h2>Um top 5 em segredo, a turma tentando adivinhar</h2>
+      <p class="intro">Uma pessoa cria a sala e manda o convite no grupo. Cada um entra pelo próprio celular, de 2 a 12 pessoas, e a vez de montar o top 5 passa por todos.</p>
+      <ol class="passos">
+        <li class="passo"><span class="n" style="background:var(--p1)">1</span><div><h3>Monte o seu top 5</h3><p>Na sua vez, escreva cinco coisas sobre um tema seu ou receba cinco cartas sorteadas, e arraste até ficarem do que você mais gosta ao que menos gosta.</p></div></li>
+        <li class="passo"><span class="n" style="background:var(--p2)">2</span><div><h3>A turma adivinha</h3><p>Os outros recebem as mesmas cinco coisas embaralhadas e, cada um no seu celular, tentam pôr na ordem que você pôs. Ninguém vê o palpite de ninguém.</p></div></li>
+        <li class="passo"><span class="n" style="background:var(--p3)">3</span><div><h3>As cartas viram</h3><p>Uma a uma, do 5º para o 1º, com quem acertou cada posição. Cada acerto vale ponto, e no fim sai quem conhece melhor a turma.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="rotulo">Modos de jogo</span>
+      <h2>A mesma ideia, seis jeitos de jogar</h2>
+      <p class="intro">Quem cria a sala escolhe como vai ser a partida, e dá para mudar na sala de espera antes de começar. Os modos se combinam, menos quando um estragaria o outro.</p>
+      <div class="modos">
+        <article class="modo">
+          <span class="tipo">Na sua vez</span>
+          <h3>Tema livre</h3>
+          <p>Você escreve o próprio top 5 sobre o que quiser: filmes, comidas, ex-namorados. A turma acompanha "Ana está escrevendo… 3 de 5", mas só vê as coisas depois que você fecha, já embaralhadas.</p>
+        </article>
+        <article class="modo">
+          <span class="tipo">Na sua vez</span>
+          <h3>Tema sorteado</h3>
+          <p>O jogo dá cinco cartas de um baralho de 214, de propósito sem nada a ver uma com a outra, e você só põe em ordem. Nenhuma carta se repete na mesma partida.</p>
+        </article>
+        <article class="modo">
+          <span class="tipo">Pontuação</span>
+          <h3>Com apostas</h3>
+          <p>Antes de fechar o palpite, cada carta recebe uma aposta. Quem tem certeza arrisca mais, e o placar pode ficar negativo.</p>
+          <div class="apostas" aria-label="Baixa: acerto vale 1, erro 0. Média: acerto 2, erro menos 1. Alta: acerto 3, erro menos 2.">
+            <span>baixa<b>+1 · 0</b></span><span>média<b>+2 · −1</b></span><span class="alta">alta<b>+3 · −2</b></span>
+          </div>
+        </article>
+        <article class="modo">
+          <span class="tipo">A partir de 4 pessoas</span>
+          <h3>Com sabotador</h3>
+          <p>A cada rodada, alguém é sorteado em segredo e recebe a ordem certa no celular. Ele tenta, na conversa, levar a turma ao erro. Se a turma acertar pelo menos metade das posições, ganha; senão, o sabotador leva 5 pontos.</p>
+        </article>
+        <article class="modo">
+          <span class="tipo">Relógio</span>
+          <h3>Ao vivo</h3>
+          <p>60 segundos para fechar o palpite. Quem montou o top 5 vê, em tempo real, a ordem que cada um está arrastando, com as posições certas marcadas. Quem adivinha vê só quem ainda está mexendo.</p>
+        </article>
+        <article class="modo">
+          <span class="tipo">Outro tipo de jogo</span>
+          <h3>Às cegas</h3>
+          <p>Todo mundo ordena as mesmas cinco cartas ao mesmo tempo. Depois os rankings aparecem sem nome, A, B, C, e cada um tenta descobrir de quem é cada um.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="rotulo">Telas</span>
+      <h2>Uma partida, do convite ao mapa</h2>
+      <p class="intro">Feito para o celular, com uma cor para cada posição e nada de emoji. As telas abaixo são de uma partida de demonstração com quatro pessoas no modo Com apostas.</p>
+      <div class="galeria">
+        <figure>
+          <div class="cel"><img src="img/sala.png" alt="Sala de espera do Rankeada com o código da sala, o botão de convite e quatro pessoas" loading="lazy" width="780" height="1688"></div>
+          <figcaption><b>Sala de espera.</b> O código e o convite para mandar no grupo; quem criou a sala escolhe as voltas e os modos.</figcaption>
+        </figure>
+        <figure>
+          <div class="cel"><img src="img/palpite.png" alt="Tela de palpite do Rankeada com cinco cartas e a aposta baixa, média ou alta em cada uma" loading="lazy" width="780" height="1688"></div>
+          <figcaption><b>Palpite.</b> Arraste as cartas para a ordem que acha que a pessoa pôs e aposte em cada uma. A aposta vai junto quando a carta muda de lugar.</figcaption>
+        </figure>
+        <figure>
+          <div class="cel"><img src="img/revelacao.png" alt="Revelação do Rankeada com três cartas viradas e os pontos de cada pessoa" loading="lazy" width="780" height="1688"></div>
+          <figcaption><b>Revelação.</b> Quem montou o top 5 vira uma carta por vez. Cada uma mostra quem acertou, o que apostou e quanto levou.</figcaption>
+        </figure>
+        <figure>
+          <div class="cel"><img src="img/montar.png" alt="Tela do Rankeada em que a pessoa da vez ordena cinco cartas sorteadas" loading="lazy" width="780" height="1688"></div>
+          <figcaption><b>A sua vez.</b> No tema sorteado, cinco cartas para pôr do que mais gosta ao que menos gosta. Ninguém vê a sua ordem.</figcaption>
+        </figure>
+        <figure>
+          <div class="cel"><img src="img/placar.png" alt="Placar final do Rankeada com quem conhece melhor a turma" loading="lazy" width="780" height="1688"></div>
+          <figcaption><b>Placar final.</b> Quem conhece melhor a turma, com os pontos de cada um.</figcaption>
+        </figure>
+        <figure>
+          <div class="cel"><img src="img/mapa.png" alt="Mapa de afinidade do Rankeada com a dupla que mais se conhece e quem conhece melhor cada pessoa" loading="lazy" width="780" height="1688"></div>
+          <figcaption><b>Mapa de afinidade.</b> A dupla que mais se conhece, o mais previsível, o mais imprevisível e quem conhece melhor cada um. Vira uma imagem para mandar no grupo.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="rotulo">Feito com</span>
+      <ul class="selos" aria-label="Tecnologias">
+        <li>Node.js</li><li>Express</li><li>Socket.IO</li><li>JavaScript</li><li>HTML e CSS</li><li>Docker</li><li>GitHub Actions</li><li>Azure Container Apps</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="fim">
+    <div class="wrap">
+      <h2>Quer ver mais do meu trabalho?</h2>
+      <div class="acoes">
+        <a class="botao cheio" href="../#projetos">Voltar ao portfólio</a>
+        <a class="botao vazado" href="../#contato">Falar comigo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span class="serifa">Rankeada</span> · jogo de festa pelo celular</span>
+    <span>Criado por Alany Cruz</span>
+  </div>
+</footer>
+</body>
+</html>
