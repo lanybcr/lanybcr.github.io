@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 8 340 392">
+  <circle cx="170" cy="215" r="155" fill="#FBEBC4"/>
+  <g transform="translate(20 0)">
+    <path d="M188 352 Q250 356 262 318 Q246 334 192 330Z" fill="#5A3720"/>
+    <!-- braço direito solto -->
+    <path d="M200 166 Q224 212 206 248 L192 243 Q206 212 192 172Z" fill="#5A3720"/>
+    <ellipse cx="199" cy="248" rx="12" ry="9" fill="#2A1A10"/>
+    <!-- corpo -->
+    <path d="M150 108 C96 108 82 200 86 282 C89 350 110 382 150 382 C190 382 211 350 214 282 C218 200 204 108 150 108Z" fill="#6E4527"/>
+    <path d="M150 150 C121 150 113 222 116 290 C119 340 132 362 150 362 C168 362 181 340 184 290 C187 222 179 150 150 150Z" fill="#875632"/>
+    <path d="M108 116 Q150 236 192 116Z" fill="#EFDDBA"/>
+    <g stroke="#4E2F19" stroke-width="2.5" stroke-linecap="round" fill="none">
+      <path d="M98 250 l8 10"/><path d="M96 290 l9 8"/><path d="M204 290 l-9 8"/><path d="M140 300 l-4 10"/><path d="M162 320 l4 10"/>
+    </g>
+    <ellipse cx="124" cy="384" rx="25" ry="9" fill="#2A1A10"/><ellipse cx="176" cy="384" rx="25" ry="9" fill="#2A1A10"/>
+    <!-- cabeça -->
+    <circle cx="98" cy="74" r="11" fill="#5A3720"/><circle cx="98" cy="74" r="5" fill="#2A1A10"/>
+    <circle cx="202" cy="74" r="11" fill="#5A3720"/><circle cx="202" cy="74" r="5" fill="#2A1A10"/>
+    <ellipse cx="150" cy="92" rx="56" ry="44" fill="#6E4527"/>
+    <path d="M102 98 Q150 150 198 98 Q194 132 150 138 Q106 132 102 98Z" fill="#EFDDBA"/>
+    <ellipse cx="138" cy="108" rx="16" ry="12" fill="#F6EAD2"/><ellipse cx="162" cy="108" rx="16" ry="12" fill="#F6EAD2"/>
+    <ellipse cx="128" cy="86" rx="8" ry="7" fill="#fff"/><ellipse cx="172" cy="86" rx="8" ry="7" fill="#fff"/>
+    <circle cx="124" cy="87" r="5" fill="#1E120A"/><circle cx="168" cy="87" r="5" fill="#1E120A"/>
+    <path d="M118 84 Q128 78 138 84 L138 76 L118 76Z" fill="#6E4527"/><path d="M162 84 Q172 78 182 84 L182 76 L162 76Z" fill="#6E4527"/>
+    <path d="M136 94 Q150 88 164 94 Q162 103 150 105 Q138 103 136 94Z" fill="#1E120A"/>
+    <!-- chapéu-coco -->
+    <path d="M116 54 Q116 18 150 18 Q184 18 184 54Z" fill="#1E2340"/>
+    <rect x="116" y="42" width="68" height="9" fill="#C8372D"/>
+    <ellipse cx="150" cy="54" rx="48" ry="8" fill="#1E2340"/>
+    <!-- disfarce de óculos e bigode no palito -->
+    <path d="M122 192 L114 98" stroke="#C08A4A" stroke-width="5" stroke-linecap="round"/>
+    <g fill="none" stroke="#14161F" stroke-width="5">
+      <circle cx="128" cy="86" r="15" fill="#fff" fill-opacity=".18"/><circle cx="172" cy="86" r="15" fill="#fff" fill-opacity=".18"/>
+      <path d="M143 84 Q150 78 157 84"/><path d="M113 84 L100 80"/><path d="M187 84 L200 80"/>
+    </g>
+    <path d="M150 106 C140 99 120 100 110 118 C124 112 136 117 150 112 C164 117 176 112 190 118 C180 100 160 99 150 106Z" fill="#14161F"/>
+    <!-- braço esquerdo segurando o palito -->
+    <path d="M104 140 Q92 180 112 202 Q130 204 128 188 Q112 172 118 146Z" fill="#5A3720"/>
+    <ellipse cx="122" cy="194" rx="12" ry="10" fill="#2A1A10"/>
+  </g>
+</svg>

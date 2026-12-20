@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilontra — Apresentação · Alany Cruz</title>
+<meta name="description" content="Bilontra: jogo de festa pelo celular. Aparece uma palavra rara do português, a turma inventa definições falsas que pareçam verdadeiras e todo mundo vota em qual é a verdadeira.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Bilontra — invente uma definição e engane a turma">
+<meta property="og:description" content="Jogo de festa pelo celular: uma palavra rara, cinco definições e só uma verdadeira. De 3 a 12 pessoas, sem cadastro e sem instalar nada.">
+<meta name="theme-color" content="#FBF3DC">
+<link rel="icon" href="img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap">
+<style>
+/* Visual do próprio jogo, direção "Chapéu-coco": papel creme, tinta marrom, marinho nos botões,
+   vermelho do chapéu só nos destaques e verde reservado para a definição verdadeira. */
+:root{--papel:#FBF3DC;--cartao:#FFFDF5;--tinta:#2A1A10;--suave:#6B5440;--linha:#6E4527;--fio:#E3D5AC;
+  --marinho:#1E2340;--creme:#FBEBC4;--faixa:#B02F26;--verde:#1F6B4A;--verde-fundo:#DDEFD9;--destaque:#F1E3BD;
+  --sombra:0 5px 0 var(--tinta)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:'Nunito',system-ui,sans-serif;font-weight:500;font-size:18px;line-height:1.6}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{font-weight:900;letter-spacing:-.02em;line-height:1.05}
+:focus-visible{outline:3px solid var(--faixa);outline-offset:3px}
+
+/* Topo */
+.barra{position:sticky;top:0;z-index:10;background:rgba(251,243,220,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--fio)}
+.barra .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
+.voltar{text-decoration:none;font-weight:600;font-size:15px;color:var(--suave);display:inline-flex;align-items:center;min-height:44px}
+.voltar svg{margin-right:8px}
+.voltar:hover{color:var(--tinta)}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px;padding:12px 24px;min-height:52px;border-radius:14px;border:2px solid var(--marinho);transition:transform .15s,box-shadow .15s}
+.botao.cheio{background:var(--marinho);color:var(--creme);box-shadow:0 5px 0 var(--faixa)}
+.botao.vazado{background:var(--cartao);color:var(--marinho);box-shadow:0 5px 0 var(--marinho)}
+.botao:hover{transform:translateY(-2px)}
+.botao:active{transform:translateY(3px);box-shadow:0 2px 0 var(--marinho)}
+.barra .botao{padding:8px 16px;font-size:15px;min-height:44px;box-shadow:0 3px 0 var(--faixa)}
+@media (max-width:599px){.voltar span{display:none}.acoes .botao{flex:1 1 100%}}
+
+/* Abertura */
+.abre{padding:clamp(40px,7vw,80px) 0 40px}
+.abre .grade{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+@media (max-width:899px){.abre .grade{grid-template-columns:1fr}}
+.marca{display:flex;align-items:center;gap:14px}
+.marca img{width:72px;height:auto}
+.marca .nome{font-weight:900;font-size:clamp(40px,5vw,56px);letter-spacing:-1px;line-height:1}
+.abre h1{font-size:clamp(38px,4.8vw,64px);margin:28px 0 20px}
+.abre h1 em{font-style:normal;color:var(--faixa)}
+.abre p.lead{font-size:clamp(18px,2vw,21px);color:var(--suave);max-width:600px;margin:0 0 30px}
+.acoes{display:flex;flex-wrap:wrap;gap:14px}
+
+/* Celulares */
+.cel{margin:0;border:2px solid var(--tinta);border-radius:28px;overflow:hidden;background:var(--papel);box-shadow:0 8px 0 var(--tinta)}
+.cel img{width:100%}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,18px);align-items:start}
+.trio .cel:nth-child(1){transform:rotate(-4deg) translateY(28px)}
+.trio .cel:nth-child(3){transform:rotate(4deg) translateY(28px)}
+.trio .cel:nth-child(2){position:relative;z-index:1}
+@media (max-width:899px){.trio{max-width:620px;margin:8px auto 30px}}
+
+/* Seções */
+section{padding:clamp(56px,8vw,96px) 0;border-top:2px solid var(--fio)}
+.rotulo{display:inline-block;font-size:14px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:var(--faixa);color:#fff;border-radius:6px;padding:4px 12px;transform:rotate(-2deg);margin-bottom:18px}
+section h2{font-size:clamp(34px,4.6vw,54px);margin:0 0 16px}
+section .intro{color:var(--suave);max-width:760px;margin:0 0 40px}
+
+/* Passos: cartões como as opções do jogo, com a letra no círculo */
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:899px){.passos{grid-template-columns:1fr}}
+.passo{display:flex;gap:18px;align-items:flex-start;background:var(--cartao);border:2px solid var(--linha);border-radius:16px;padding:22px;box-shadow:var(--sombra)}
+.passo .n{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--marinho);color:var(--creme);font-weight:900;font-size:22px}
+.passo.certa{background:var(--verde-fundo);border-color:var(--verde)}
+.passo.certa .n{background:var(--verde)}
+.passo h3{font-size:22px;margin:4px 0 6px}
+.passo p{margin:0;color:var(--suave);font-size:16px}
+
+/* Exemplo de rodada */
+.exemplo{margin-top:40px;display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,4vw,48px);align-items:center;background:var(--cartao);border:2px solid var(--linha);border-radius:20px;padding:clamp(20px,3vw,36px);box-shadow:var(--sombra)}
+@media (max-width:899px){.exemplo{grid-template-columns:1fr}}
+.exemplo .palavra{font-size:clamp(40px,5vw,60px);font-weight:900;letter-spacing:-.02em;line-height:1;margin:0}
+.exemplo .palavra small{display:block;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin-bottom:8px}
+.opcoes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opcoes li{display:flex;gap:12px;align-items:center;font-size:16px;line-height:1.35;padding:8px 12px;border:2px solid var(--fio);border-radius:12px;background:var(--papel)}
+.opcoes li b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--marinho);color:var(--creme);font-size:15px}
+.opcoes li span small{display:block;font-weight:800;font-size:13px;color:var(--suave)}
+.opcoes li.certa{background:var(--verde-fundo);border-color:var(--verde)}
+.opcoes li.certa b{background:var(--verde)}
+.opcoes li.certa small{color:var(--verde)}
+
+/* Modos e pontos */
+.modos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.modo{background:var(--cartao);border:2px solid var(--linha);border-radius:16px;padding:24px;box-shadow:var(--sombra)}
+.modo .tipo{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin-bottom:8px}
+.modo h3{font-size:26px;margin:0 0 10px}
+.modo p{margin:0;color:var(--suave);font-size:16px}
+.pontos{display:flex;gap:8px;margin-top:14px}
+.pontos span{flex:1;text-align:center;background:var(--destaque);border-radius:10px;padding:8px 4px;font-size:14px;font-weight:700;line-height:1.25}
+.pontos span b{display:block;font-size:22px;font-weight:900}
+
+/* Galeria */
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,36px)}
+@media (max-width:899px){.galeria{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:599px){.galeria{grid-template-columns:1fr;max-width:380px;margin:0 auto}}
+.galeria figure{margin:0}
+.galeria figcaption{font-size:15px;color:var(--suave);margin-top:18px}
+.galeria figcaption b{color:var(--tinta)}
+
+/* Feito com */
+.selos{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0;padding:0;list-style:none}
+.selos li{font-size:14px;font-weight:800;background:var(--destaque);border-radius:999px;padding:6px 14px}
+
+.fim{text-align:center}
+.fim h2{margin-bottom:26px}
+.fim .acoes{justify-content:center}
+footer{padding:28px 0;border-top:2px solid var(--fio);font-size:14px;color:var(--suave)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer b{color:var(--tinta)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="wrap">
+    <a class="voltar" href="../#projetos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Portfólio<span>&nbsp;de Alany Cruz</span></a>
+    <a class="botao cheio" href="https://ca-bilontra.yellowsmoke-1d07edc6.brazilsouth.azurecontainerapps.io" target="_blank" rel="noopener">Jogar agora</a>
+  </div>
+</header>
+
+<main>
+  <div class="abre">
+    <div class="wrap grade">
+      <div>
+        <div class="marca"><img src="img/logo.svg" alt="" width="72" height="83"><span class="nome">Bilontra</span></div>
+        <h1>Uma palavra rara, cinco definições. <em>Só uma é verdadeira.</em></h1>
+        <p class="lead">Um jogo de festa pelo celular. Aparece uma palavra que quase ninguém conhece, a turma inventa definições falsas que pareçam de dicionário, e todo mundo vota em qual acha que é a de verdade. Ganha quem acerta e quem engana mais.</p>
+        <div class="acoes">
+          <a class="botao cheio" href="https://ca-bilontra.yellowsmoke-1d07edc6.brazilsouth.azurecontainerapps.io" target="_blank" rel="noopener">Jogar agora
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          <a class="botao vazado" href="#como-funciona">Como funciona</a>
+        </div>
+      </div>
+      <div class="trio">
+        <figure class="cel"><img src="img/escrita.png" alt="Tela do Bilontra em que a pessoa escreve uma definição falsa para a palavra mandacaru" width="780" height="1688"></figure>
+        <figure class="cel"><img src="img/inicio.png" alt="Tela inicial do Bilontra: a lontra de chapéu-coco com um disfarce de óculos e bigode, e os botões Criar sala e Entrar com código" width="780" height="1688"></figure>
+        <figure class="cel"><img src="img/revelacao.png" alt="Revelação no Bilontra: a definição verdadeira em verde e, nas falsas, quem escreveu e quem votou" width="780" height="1688"></figure>
+      </div>
+    </div>
+  </div>
+
+  <section id="como-funciona">
+    <div class="wrap">
+      <span class="rotulo">Como funciona</span>
+      <h2>Inventar, votar e descobrir quem enganou quem</h2>
+      <p class="intro">Uma pessoa cria a sala e manda o convite no grupo. Cada um entra pelo próprio celular, de 3 a 12 pessoas. O jogo é o apresentador: guarda a palavra e a definição verdadeira, então ninguém precisa ficar de fora para conduzir.</p>
+      <ol class="passos">
+        <li class="passo"><span class="n" aria-hidden="true">A</span><div><h3>Invente</h3><p>Aparece uma palavra rara. Quem escreve na rodada inventa, em segredo, uma definição falsa que pareça verdadeira.</p></div></li>
+        <li class="passo"><span class="n" aria-hidden="true">B</span><div><h3>Vote</h3><p>O jogo embaralha cinco opções, de A a E: as inventadas, uma falsa que já vem pronta e a verdadeira. Cada um vota na que acha certa, nunca na própria.</p></div></li>
+        <li class="passo certa"><span class="n" aria-hidden="true">✓</span><div><h3>A verdade aparece</h3><p>As opções viram uma por vez, a verdadeira por último, com quem escreveu cada falsa e quem caiu nela.</p></div></li>
+      </ol>
+
+      <div class="exemplo">
+        <p class="palavra"><small>Exemplo de rodada</small>mandacaru</p>
+        <ul class="opcoes" aria-label="As cinco opções da rodada de exemplo">
+          <li><b>A</b><span>Pessoa que fabrica cestos de vime na beira do rio.<small>Falsa de Bia, enganou Miguel e Rafa</small></span></li>
+          <li><b>B</b><span>Dança de roda dos festejos de colheita, ao som de tambores.<small>Falsa pronta do jogo</small></span></li>
+          <li class="certa"><b>C</b><span>Planta da família dos cactos, do gênero Cereus.<small>✓ A verdadeira, achada por Júlia e Bia</small></span></li>
+          <li><b>D</b><span>Tecido leve usado antigamente em cortinas de teatro.<small>Falsa de Rafa</small></span></li>
+          <li><b>E</b><span>Pessoa que conserta panelas de barro nas feiras.<small>Falsa de Miguel</small></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="rotulo">Modos e pontos</span>
+      <h2>Sozinho ou em time, a mesma malandragem</h2>
+      <p class="intro">Quem cria a sala escolhe o modo e quantas voltas a partida tem. O banco tem 60 palavras raras, cada uma com a definição verdadeira conferida no dicionário, e nenhuma se repete na mesma sala.</p>
+      <div class="modos">
+        <article class="modo">
+          <span class="tipo">De 3 a 12 pessoas</span>
+          <h3>3 escritores</h3>
+          <p>A cada rodada, três pessoas escrevem e todo mundo vota. Os escritores mudam na rodada seguinte, numa ordem sorteada no começo, até cada um ter escrito na volta. Com três pessoas, todos escrevem sempre.</p>
+        </article>
+        <article class="modo">
+          <span class="tipo">De 6 a 12 pessoas</span>
+          <h3>Times</h3>
+          <p>A turma vira três times, sorteados ou montados por quem criou a sala. Cada um sugere uma definição que só o próprio time vê, e o time escolhe qual enviar. O voto continua individual, e vence o time com a maior média por pessoa.</p>
+        </article>
+        <article class="modo">
+          <span class="tipo">Pontuação</span>
+          <h3>Acertar e enganar</h3>
+          <p>Vale achar a verdadeira e vale fazer os outros caírem na sua. Se ninguém acertar, quem escreveu leva um bônus.</p>
+          <div class="pontos" aria-label="Acertou a verdadeira: 2 pontos. Cada voto na sua falsa: 1 ponto. Ninguém acertou: 1 ponto extra para quem escreveu.">
+            <span><b>+2</b>acertou</span><span><b>+1</b>por voto na sua</span><span><b>+1</b>se ninguém acertar</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="rotulo">Telas</span>
+      <h2>Uma partida, da sala ao placar</h2>
+      <p class="intro">Feito para o celular, com a lontra de chapéu-coco como anfitriã. A verdadeira aparece em verde e sempre com o aviso escrito, nunca só pela cor. As telas abaixo são do celular de Miguel, em partidas de demonstração nos dois modos.</p>
+      <div class="galeria">
+        <figure>
+          <div class="cel"><img src="img/sala.png" alt="Sala de espera do Bilontra com o código da sala, o botão de convite, seis pessoas e a escolha do modo" loading="lazy" width="780" height="1688"></div>
+          <figcaption><b>Sala de espera.</b> O código de quatro letras e o convite para mandar no grupo; quem criou a sala escolhe o modo e as voltas.</figcaption>
+        </figure>
+        <figure>
+          <div class="cel"><img src="img/escrita.png" alt="Tela de escrita do Bilontra com a palavra mandacaru e uma definição falsa sendo escrita" loading="lazy" width="780" height="1688"></div>
+          <figcaption><b>Escrita.</b> Cada escritor inventa a sua definição em segredo. Os outros só veem quem ainda está escrevendo.</figcaption>
+        </figure>
+        <figure>
+          <div class="cel"><img src="img/sugestoes.png" alt="Escrita no modo Times do Bilontra, com as sugestões que só o próprio time vê" loading="lazy" width="780" height="1688"></div>
+          <figcaption><b>Sugestões do time.</b> No modo Times, cada um sugere e qualquer pessoa do time envia a escolhida.</figcaption>
+        </figure>
+        <figure>
+          <div class="cel"><img src="img/votacao.png" alt="Votação do Bilontra com as cinco opções de A a E e a própria definição marcada" loading="lazy" width="780" height="1688"></div>
+          <figcaption><b>Votação.</b> As cinco opções na mesma ordem para todos. A sua aparece marcada e não pode receber o seu voto.</figcaption>
+        </figure>
+        <figure>
+          <div class="cel"><img src="img/revelacao.png" alt="Revelação do Bilontra com a verdadeira em verde e, em cada falsa, de quem era e quem votou nela" loading="lazy" width="780" height="1688"></div>
+          <figcaption><b>Revelação.</b> As opções viram uma a uma, com de quem era cada falsa e quem caiu nela. Depois, os pontos da rodada.</figcaption>
+        </figure>
+        <figure>
+          <div class="cel"><img src="img/placar.png" alt="Placar final do Bilontra com a lontra e Bia como vencedora" loading="lazy" width="780" height="1688"></div>
+          <figcaption><b>Placar final.</b> Quem venceu, com empate valendo como empate, e o Jogar de novo sem repetir palavras.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="rotulo">Feito com</span>
+      <ul class="selos" aria-label="Tecnologias">
+        <li>Node.js</li><li>Express</li><li>Socket.IO</li><li>JavaScript</li><li>HTML e CSS</li><li>Docker</li><li>GitHub Actions</li><li>Azure Container Apps</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="fim">
+    <div class="wrap">
+      <h2>Quer ver mais do meu trabalho?</h2>
+      <div class="acoes">
+        <a class="botao cheio" href="../#projetos">Voltar ao portfólio</a>
+        <a class="botao vazado" href="../#contato">Falar comigo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Bilontra</b> · jogo de festa pelo celular</span>
+    <span>Criado por Alany Cruz</span>
+  </div>
+</footer>
+</body>
+</html>
