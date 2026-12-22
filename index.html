@@ -68,6 +68,7 @@ nav a.cta{background:var(--acai);color:var(--tucupi)}
 .menu-cv .opcoes{position:absolute;right:0;top:calc(100% + 8px);z-index:60;display:grid;gap:4px;min-width:190px;padding:8px;border-radius:16px;background:var(--branco);box-shadow:0 18px 40px -14px rgba(43,16,70,.45)}
 .menu-cv .opcoes a{padding:10px 14px;border-radius:10px;background:transparent;white-space:nowrap}
 .menu-cv .opcoes a:hover{transform:none;background:var(--tucupi)}
+.opcoes .grupo{padding:8px 14px 2px;font-size:13px;font-weight:700;color:var(--mata)}
 /* Responsividade no padrão Nebularium: < 600 px celular, 600–959 px intermediária, ≥ 960 px computador.
    Todo alvo de toque tem pelo menos 44 px. */
 .logo{min-height:44px}
@@ -191,7 +192,21 @@ nav a,.menu-cv summary{min-height:44px;display:inline-flex;align-items:center}
 .carta:hover h3 .seta{transform:rotate(-45deg)}
 .carta .codigo{position:relative;z-index:2;display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:700;font-size:15px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .carta .codigo:hover{opacity:.7}
-.mais{margin:24px 0 0}
+.aviso{margin:2px 0 0;font-size:15px;opacity:.85}
+.mais{margin:40px 0 0}
+
+/* Também fiz: os outros projetos, em tamanho menor */
+.tambem{margin-top:96px}
+.tambem h3{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 24px}
+.minis{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.mini{background:var(--papel);color:var(--acai);border-radius:24px;padding:24px;display:flex;flex-direction:column;transition:transform .4s var(--mola)}
+.mini[hidden]{display:none}
+.mini:hover{transform:rotate(-1deg) scale(1.01)}
+.mini h4{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;line-height:1.15;margin:0}
+.mini p{margin:0;font-size:16px}
+.mini .tec{font-size:14px;font-weight:700;color:var(--mata);margin:4px 0 12px}
+.mini .links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:auto;padding-top:8px}
+.mini .links a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 @media (max-width:959px){.carta{grid-template-columns:1fr;position:relative;top:auto;margin-bottom:24px}}
 
 /* Sobre */
@@ -209,7 +224,8 @@ nav a,.menu-cv summary{min-height:44px;display:inline-flex;align-items:center}
 .chips li{background:var(--papel);border:1.5px solid var(--acai);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500;transition:transform .3s var(--mola),background .3s}
 .chips li:hover{transform:translateY(-3px) rotate(-3deg);background:var(--tucupi)}
 .fita{position:absolute;top:-16px;left:50%;width:120px;height:34px;margin-left:-60px;background:rgba(255,253,247,.75);rotate:-3deg;box-shadow:0 2px 6px rgba(0,0,0,.1)}
-.sobre p{font-size:clamp(20px,2.2vw,28px);line-height:1.45;margin:28px 0 0}
+.sobre p{font-size:clamp(19px,1.9vw,24px);line-height:1.45;margin:28px 0 0}
+.sobre p+p{margin-top:18px}
 .sobre .ficha{order:2}
 #sobre,#projetos{position:relative}
 @media (max-width:959px){.sobre{grid-template-columns:1fr}}
@@ -267,8 +283,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       <details class="menu-cv">
         <summary>Currículo <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <div class="opcoes">
-          <a href="assets/curriculo-alany-cruz.pdf" download>Português (PT-BR)</a>
-          <a href="assets/resume-alany-cruz-en.pdf" download>English (EN)</a>
+          <span class="grupo">Português</span>
+          <a href="assets/curriculo-alany-cruz-dev.pdf" download>Desenvolvimento</a>
+          <a href="assets/curriculo-alany-cruz.pdf" download>Dados</a>
+          <span class="grupo" lang="en">English</span>
+          <a href="assets/resume-alany-cruz-en-dev.pdf" lang="en" download>Software</a>
+          <a href="assets/resume-alany-cruz-en.pdf" lang="en" download>Data</a>
         </div>
       </details>
       <a class="cta" href="#contato">Contato</a>
@@ -279,8 +299,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
         <a href="#projetos">Projetos</a>
         <a href="#sobre">Sobre</a>
         <hr>
-        <a href="assets/curriculo-alany-cruz.pdf" download>Currículo em português</a>
-        <a href="assets/resume-alany-cruz-en.pdf" download>Currículo em inglês</a>
+        <span class="grupo">Currículo em português</span>
+        <a href="assets/curriculo-alany-cruz-dev.pdf" download>Desenvolvimento</a>
+        <a href="assets/curriculo-alany-cruz.pdf" download>Dados</a>
+        <span class="grupo">Currículo em inglês</span>
+        <a href="assets/resume-alany-cruz-en-dev.pdf" lang="en" download>Software</a>
+        <a href="assets/resume-alany-cruz-en.pdf" lang="en" download>Data</a>
       </div>
     </details>
   </div>
@@ -342,27 +366,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
         <button type="button" class="aba" data-filtro="dados" aria-pressed="false">Dados</button>
       </div>
       <div class="cartas" id="cartas">
-        <article class="carta dev" data-area="dev" style="--i:0;--r:1.2deg;background:#1E2340;color:#FBEBC4">
-          <div class="img" style="background:#FBF3DC"><img src="assets/bilontra-preview.png" alt="Prévia do Bilontra: três telas do jogo no celular, com a lontra de chapéu-coco e a revelação da definição verdadeira" loading="lazy"></div>
-          <div>
-            <span class="tag" style="background:#B02F26;color:#FFFFFF">Node.js · Socket.IO · Azure</span>
-            <b>Bilontra</b>
-            <p class="res">Jogo de festa pelo celular: aparece uma palavra rara, a turma inventa definições falsas que pareçam verdadeiras e todo mundo vota em qual é a de verdade. Sozinho ou em times.</p>
-            <h3><a class="abre" href="bilontra/">Ver apresentação <span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></h3>
-            <a class="codigo" href="https://ca-bilontra.yellowsmoke-1d07edc6.brazilsouth.azurecontainerapps.io" target="_blank" rel="noopener">Jogar agora</a>
-          </div>
-        </article>
-        <article class="carta dev" data-area="dev" style="--i:1;--r:-1.2deg;background:#3C8C8A;color:#FFF3DA">
-          <div class="img" style="background:#F2ECE1"><img src="assets/rankeada-preview.png" alt="Prévia do Rankeada: três telas do jogo no celular, com o leque de cartas coloridas" loading="lazy"></div>
-          <div>
-            <span class="tag" style="background:#17181F;color:#FFF3DA">Node.js · Socket.IO · Azure</span>
-            <b>Rankeada</b>
-            <p class="res">Jogo de festa pelo celular: uma pessoa monta um top 5 em segredo e a turma tenta adivinhar a ordem, com apostas, sabotador e um mapa de quem conhece quem.</p>
-            <h3><a class="abre" href="rankeada/">Ver apresentação <span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></h3>
-            <a class="codigo" href="https://rankeada.com.br" target="_blank" rel="noopener">Jogar agora</a>
-          </div>
-        </article>
-        <article class="carta dev" data-area="dev" style="--i:2;--r:1.2deg;background:#191919;color:#FFF3DA">
+        <article class="carta dev" data-area="dev" style="--i:0;--r:1.2deg;background:#191919;color:#FFF3DA">
           <div class="img" style="background:#2e2e2e"><img src="assets/brio-preview.png" alt="Prévia do Brio: tela inicial com a agenda das disputas do dia" loading="lazy"></div>
           <div>
             <span class="tag" style="background:#1AFE09;color:#191919">C# · Blazor · Azure</span>
@@ -372,7 +376,29 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
             <a class="codigo" href="https://briojogos.com.br" target="_blank" rel="noopener">Acessar o sistema</a>
           </div>
         </article>
-        <article class="carta" data-area="dados" style="--i:3;--r:-1.5deg;background:#FFC21A;color:#2B1046">
+        <article class="carta dev" data-area="dev" style="--i:1;--r:-1.2deg;background:#1E2340;color:#FBEBC4">
+          <div class="img" style="background:#FBF3DC"><img src="assets/bilontra-preview.png" alt="Prévia do Bilontra: três telas do jogo no celular, com a lontra de chapéu-coco e a revelação da definição verdadeira" loading="lazy"></div>
+          <div>
+            <span class="tag" style="background:#B02F26;color:#FFFFFF">Node.js · Socket.IO · Azure</span>
+            <b>Bilontra</b>
+            <p class="res">Jogo de festa pelo celular: aparece uma palavra rara, a turma inventa definições falsas que pareçam verdadeiras e todo mundo vota em qual é a de verdade. Sozinho ou em times.</p>
+            <h3><a class="abre" href="bilontra/">Ver apresentação <span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></h3>
+            <a class="codigo" href="https://ca-bilontra.yellowsmoke-1d07edc6.brazilsouth.azurecontainerapps.io" target="_blank" rel="noopener">Jogar agora</a>
+            <p class="aviso">O primeiro acesso pode demorar alguns segundos.</p>
+          </div>
+        </article>
+        <article class="carta dev" data-area="dev" style="--i:2;--r:1.2deg;background:#3C8C8A;color:#FFF3DA">
+          <div class="img" style="background:#F2ECE1"><img src="assets/rankeada-preview.png" alt="Prévia do Rankeada: três telas do jogo no celular, com o leque de cartas coloridas" loading="lazy"></div>
+          <div>
+            <span class="tag" style="background:#17181F;color:#FFF3DA">Node.js · Socket.IO · Azure</span>
+            <b>Rankeada</b>
+            <p class="res">Jogo de festa pelo celular: uma pessoa monta um top 5 em segredo e a turma tenta adivinhar a ordem, com apostas, sabotador e um mapa de quem conhece quem.</p>
+            <h3><a class="abre" href="rankeada/">Ver apresentação <span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></h3>
+            <a class="codigo" href="https://rankeada.com.br" target="_blank" rel="noopener">Jogar agora</a>
+            <p class="aviso">O primeiro acesso pode demorar alguns segundos.</p>
+          </div>
+        </article>
+        <article class="carta" data-area="dados" style="--i:3;--r:-1.2deg;background:#FFC21A;color:#2B1046">
           <div class="img"><img src="assets/rais-preview.png" alt="Prévia do projeto Emprego formal no Pará (RAIS)" loading="lazy"></div>
           <div>
             <span class="tag" style="background:#2B1046;color:#FFC21A">dbt · BigQuery · Power BI</span>
@@ -381,26 +407,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
             <h3><a class="abre" href="https://alany.dev.br/rais-para-analytics/" target="_blank" rel="noopener">Emprego formal no Pará (RAIS) <span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></h3>
           </div>
         </article>
-        <article class="carta dev" data-area="dev" style="--i:4;--r:1.2deg;background:#C9B8F2;color:#2B1046">
-          <div class="img"><img src="assets/estudo-bingola.jpg" alt="Prévia do projeto Bingola" loading="lazy"></div>
-          <div>
-            <span class="tag" style="background:#2B1046;color:#C9B8F2">JavaScript · HTML · CSS</span>
-            <b>Bingola</b>
-            <p class="res">Sorteador de bingo com visual de cassino: a cartela de 1 a 90 marca cada pedra, com som, voz que anuncia o número e botão de desfazer.</p>
-            <h3><a class="abre" href="https://bingola.vercel.app" target="_blank" rel="noopener">Ver demo <span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></h3>
-            <a class="codigo" href="https://github.com/lanybcr/bingola" target="_blank" rel="noopener">Ver o código</a>
-          </div>
-        </article>
-        <article class="carta" data-area="dados" style="--i:5;--r:-1deg;background:#F2603C;color:#2B1046">
-          <div class="img"><img src="assets/boto-preview.png" alt="Prévia do projeto Boto Café" loading="lazy"></div>
-          <div>
-            <span class="tag" style="background:#2B1046;color:#FFF3DA">RFM · Python · Streamlit</span>
-            <b>78%</b>
-            <p class="res">da receita vêm de Campeões e Clientes Fiéis, e 30,3% dos clientes estão em risco.</p>
-            <h3><a class="abre" href="https://alany.dev.br/boto-cafe/dashboard/" target="_blank" rel="noopener">Boto Café <span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></h3>
-          </div>
-        </article>
-        <article class="carta" data-area="dados" style="--i:6;--r:-1.2deg;background:#0F6B4A;color:#FFF3DA">
+        <article class="carta" data-area="dados" style="--i:4;--r:1.2deg;background:#0F6B4A;color:#FFF3DA">
           <div class="img"><img src="assets/agro-preview.png" alt="Prévia do projeto Agro no Pará" loading="lazy"></div>
           <div>
             <span class="tag" style="background:#FFF3DA;color:#0F6B4A">IBGE · Python · Pandas</span>
@@ -409,44 +416,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
             <h3><a class="abre" href="https://alany.dev.br/Analise-de-dados-sobre-o-agro-no-estado-do-Para-/" target="_blank" rel="noopener">Agro no Pará <span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></h3>
           </div>
         </article>
-        <article class="carta dev" data-area="dev" style="--i:7;--r:1.3deg;background:#FFC21A;color:#2B1046">
-          <div class="img"><img src="assets/estudo-alurabooks.jpg" alt="Prévia do projeto AluraBooks" loading="lazy"></div>
-          <div>
-            <span class="tag" style="background:#2B1046;color:#FFC21A">JavaScript · HTML · CSS</span>
-            <b>AluraBooks</b>
-            <p class="res">Estante de livros de programação com categorias, favoritos e ordenação por preço.</p>
-            <h3><a class="abre" href="https://alura-books-lanybcr.vercel.app" target="_blank" rel="noopener">Ver demo <span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></h3>
-            <a class="codigo" href="https://github.com/lanybcr/alura_books" target="_blank" rel="noopener">Ver o código</a>
-          </div>
-        </article>
-        <article class="carta" data-area="dados" style="--i:8;--r:-1.6deg;background:#FFFDF7;color:#2B1046">
-          <div class="img"><img src="assets/zoop-preview.png" alt="Prévia do projeto Zoop Megastore" loading="lazy"></div>
-          <div>
-            <span class="tag" style="background:#2B1046;color:#fff">Power BI · MySQL</span>
-            <b>R$ 810,8 mil</b>
-            <p class="res">de faturamento no trimestre. O plano Prime saiu de R$ 28 mil para R$ 98 mil.</p>
-            <h3><a class="abre" href="https://alany.dev.br/zoop-megastore-analise/" target="_blank" rel="noopener">Zoop Megastore <span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></h3>
-          </div>
-        </article>
-        <article class="carta dev" data-area="dev" style="--i:9;--r:1deg;background:#F2603C;color:#2B1046">
-          <div class="img"><img src="assets/estudo-midi.jpg" alt="Prévia do projeto Alura MIDI" loading="lazy"></div>
-          <div>
-            <span class="tag" style="background:#2B1046;color:#FFF3DA">JavaScript · HTML · CSS</span>
-            <b>Alura MIDI</b>
-            <p class="res">Pads de percussão para tocar direto no navegador.</p>
-            <h3><a class="abre" href="https://midi-two.vercel.app" target="_blank" rel="noopener">Ver demo <span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></h3>
-            <a class="codigo" href="https://github.com/lanybcr/midi" target="_blank" rel="noopener">Ver o código</a>
-          </div>
-        </article>
-        <article class="carta" data-area="dados" style="--i:10;--r:-1.2deg;background:#C9B8F2;color:#2B1046">
-          <div class="img"><img src="assets/aurora-preview.png" alt="Prévia do projeto Distribuidora Aurora" loading="lazy"></div>
-          <div>
-            <span class="tag" style="background:#2B1046;color:#C9B8F2">Dashboard · HTML</span>
-            <b>65,8%</b>
-            <p class="res">dos R$ 4,2 milhões recebidos vêm de só 3 clientes: um risco de concentração.</p>
-            <h3><a class="abre" href="https://alany.dev.br/Dashboard-Distribuidora-Aurora/Painel_Aurora.html" target="_blank" rel="noopener">Distribuidora Aurora <span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></h3>
-          </div>
-        </article>
+      </div>
+      <div class="tambem">
+        <h3 class="surge">Também fiz</h3>
+        <ul class="minis">
+          <li class="mini" data-area="dados"><h4>Boto Café</h4><p class="tec">RFM · Python · Streamlit</p><p>Segmentação de clientes que mostra quem vale investir e quem está sumindo. Dados fictícios.</p><div class="links"><a href="https://alany.dev.br/boto-cafe/dashboard/" target="_blank" rel="noopener" aria-label="Ver dashboard: Boto Café">Ver dashboard</a></div></li>
+          <li class="mini" data-area="dev"><h4>Bingola</h4><p class="tec">JavaScript · HTML · CSS</p><p>Sorteador de bingo com visual de cassino, som e voz que anuncia cada número.</p><div class="links"><a href="https://bingola.vercel.app" target="_blank" rel="noopener" aria-label="Ver demo: Bingola">Ver demo</a><a href="https://github.com/lanybcr/bingola" target="_blank" rel="noopener" aria-label="Ver o código: Bingola">Ver o código</a></div></li>
+          <li class="mini" data-area="dados"><h4>Zoop Megastore</h4><p class="tec">Python · MySQL · Power BI</p><p>Vendas de um e-commerce, do CSV à recomendação para a diretoria. Dados fictícios.</p><div class="links"><a href="https://alany.dev.br/zoop-megastore-analise/" target="_blank" rel="noopener" aria-label="Ver análise: Zoop Megastore">Ver análise</a></div></li>
+          <li class="mini" data-area="dados"><h4>Distribuidora Aurora</h4><p class="tec">Dashboard · HTML</p><p>Painel de recebimentos que revela um risco: 65,8% do valor vem de só 3 clientes. Dados fictícios.</p><div class="links"><a href="https://alany.dev.br/Dashboard-Distribuidora-Aurora/Painel_Aurora.html" target="_blank" rel="noopener" aria-label="Ver painel: Distribuidora Aurora">Ver painel</a></div></li>
+        </ul>
       </div>
       <p class="mais surge"><a class="pilula" href="https://github.com/lanybcr?tab=repositories" target="_blank" rel="noopener">Ver todos os repositórios</a></p>
     </div>
@@ -471,7 +449,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       </div>
       <div class="surge">
         <h2 class="titulo">Quem sou eu<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 80 4, 160 22, 240 12 S 360 8, 396 14"/></svg></h2>
-        <p>Desde 2023 sou desenvolvedora na Deflagra Tecnologia, onde criamos software sob medida para nuvem, desktop, mobile, embarcados e IoT. Também analiso dados com Python, Pandas e SQL e documento cada ajuste, para que qualquer número possa ser conferido.</p>
+        <p>Comecei na Arquitetura e Urbanismo, onde aprendi a olhar para o território e para como as pessoas vivem nele. Passei pelo UX, que me ensinou a começar por quem usa, e cheguei ao código.</p>
+        <p>Hoje junto tudo isso: faço software na Deflagra Tecnologia e analiso dados, sempre pensando em quem vai usar o resultado.</p>
       </div>
     </div>
   </section>
@@ -493,6 +472,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       <h2 class="grande" id="grande">Tem um projeto ou uma ideia?</h2>
       <span class="mao">respondo o mais rápido possível</span>
       <ul class="outros">
+        <li><a href="https://wa.me/5591981314102" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="https://www.linkedin.com/in/alany-cruz-1a3837191" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://github.com/lanybcr" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://www.instagram.com/lanybcr/" target="_blank" rel="noopener">@lanybcr</a></li>
@@ -562,6 +542,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   }
 
   // Abas: filtram os postais sem tirar ninguém da mesma grade
+  const minis = [...document.querySelectorAll('.mini')];
   const abas = [...document.querySelectorAll('.aba')];
   function filtra(f) {
     let i = 0;
@@ -571,6 +552,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       c.style.transform = ''; c.style.filter = '';
       if (mostra) c.style.setProperty('--i', i++);
     });
+    minis.forEach(m => { m.hidden = !(f === 'todos' || m.dataset.area === f); });
     abas.forEach(a => a.setAttribute('aria-pressed', String(a.dataset.filtro === f)));
     empilha();
   }
