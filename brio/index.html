@@ -63,6 +63,19 @@ section{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--linha)}
 section h2{font-size:clamp(32px,4.6vw,56px);margin:0 0 18px}
 section .intro{color:var(--txt2);max-width:780px;margin:0 0 40px}
 
+/* Vídeo: vertical, na mesma moldura da vitrine do telão */
+.video .grade{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,6vw,80px);align-items:center}
+.video h2{text-wrap:balance}
+.video .intro{max-width:520px;margin-bottom:28px}
+.palco{position:relative;width:min(100%,370px);margin:0 auto;aspect-ratio:9/16;background:var(--bg);border:1px solid var(--linha);border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(26,254,9,.18)}
+.palco video{display:block;width:100%;height:100%;object-fit:cover}
+.tocar{position:absolute;inset:0;width:100%;border:0;padding:0;background:rgba(18,18,18,.06);cursor:pointer;display:grid;place-items:center;font:inherit}
+.tocar[hidden]{display:none}
+.tocar .botao{font-size:18px;padding:14px 28px 14px 24px}
+.tocar:hover .botao{transform:translateY(-2px)}
+.tocar:focus-visible{outline-offset:-6px;border-radius:20px}
+@media (max-width:959px){.video .grade{grid-template-columns:1fr}.palco{width:min(82%,340px)}}
+
 .eventos{list-style:none;margin:0 0 40px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .eventos li{font-weight:500;border:1px solid var(--linha);background:var(--sup);border-radius:999px;padding:8px 18px}
 
@@ -133,6 +146,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       </figure>
     </div>
   </div>
+
+  <section class="video" id="video">
+    <div class="wrap grade">
+      <div>
+        <span class="rotulo">Em vídeo</span>
+        <h2>Do apito ao pódio, pelo celular</h2>
+        <p class="intro">O vídeo explica para que serve o Brio e como os pontos se somam. Depois passa pelas notas dos jurados, pelo julgamento de uma ocorrência, pelas medalhas e pelo ranking que o público acompanha. O evento e as escolas são fictícios.</p>
+        <a class="botao vazado" href="#como-funciona">Como funciona</a>
+      </div>
+      <div class="palco">
+        <video id="filme" src="img/video.mp4" poster="img/video-capa.jpg" width="720" height="1280" preload="none" playsinline controls aria-label="Vídeo de apresentação do Brio, de 1 minuto e 7 segundos, com música e textos na tela"></video>
+        <button class="tocar" id="tocar" type="button" hidden aria-label="Assistir ao vídeo, com som"><span class="botao cheio"><svg width="18" height="20" viewBox="0 0 20 22" aria-hidden="true"><path d="M3 2.5v17L18 11z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>Assistir</span></button>
+      </div>
+    </div>
+  </section>
 
   <section>
     <div class="wrap">
@@ -245,5 +273,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <span>Apresentação por Alany Cruz</span>
   </div>
 </footer>
+<script>
+// Capa com o botão no estilo da página; sem JavaScript, ficam os controles normais do navegador.
+(() => {
+  const v = document.getElementById('filme'), b = document.getElementById('tocar');
+  const capa = () => { v.controls = false; b.hidden = false; };
+  capa();
+  b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.focus({ preventScroll: true }); v.play().catch(() => {}); });
+  v.addEventListener('ended', () => { if (document.fullscreenElement) document.exitFullscreen(); v.load(); capa(); });
+})();
+</script>
 </body>
 </html>
