@@ -77,6 +77,18 @@ section.claro{background:var(--papel2)}
 section h2{font-size:clamp(34px,4.8vw,58px);margin:0 0 16px}
 section .intro{color:var(--suave);max-width:760px;margin:0 0 40px}
 
+/* Vídeo: vertical, na moldura de celular do resto da página */
+.video .grade{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,6vw,80px);align-items:center}
+.video .intro{max-width:520px;margin-bottom:28px}
+.palco{position:relative;width:min(100%,370px);margin:0 auto;aspect-ratio:9/16;background:#6B2C91;border:var(--borda);border-radius:28px;overflow:hidden;box-shadow:var(--sombra)}
+.palco video{display:block;width:100%;height:100%;object-fit:cover}
+.tocar{position:absolute;inset:0;width:100%;border:0;padding:0;background:transparent;cursor:pointer;display:grid;place-items:center;font:inherit;color:inherit}
+.tocar[hidden]{display:none}
+.tocar .botao{font-size:19px;padding:14px 28px 14px 24px}
+.tocar:hover .botao{transform:translate(-1px,-2px);box-shadow:var(--sombra)}
+.tocar:focus-visible{outline-offset:-6px;border-radius:26px}
+@media (max-width:899px){.video .grade{grid-template-columns:1fr}.palco{width:min(82%,340px)}}
+
 /* Passos: uma bola por passo */
 .passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 @media (max-width:1023px){.passos{grid-template-columns:repeat(2,1fr)}}
@@ -162,6 +174,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <p class="legenda">A mesma rodada na TV e no celular de uma jogadora. Partida de demonstração.</p>
     </div>
   </div>
+
+  <section class="video" id="video">
+    <div class="wrap grade">
+      <div>
+        <span class="rotulo">Em vídeo</span>
+        <h2>Uma partida em um minuto e meio</h2>
+        <p class="intro">O vídeo mostra a turma entrando pelo QR code, a pedra saindo na TV, uma carta de sorte e uma de revés, até alguém fechar a linha e gritar bingo. A partida é de demonstração.</p>
+        <a class="botao vazado" href="https://lively-river-069a99d0f.6.azurestaticapps.net" target="_blank" rel="noopener">Jogar agora</a>
+      </div>
+      <div class="palco">
+        <video id="filme" src="img/video.mp4" poster="img/video-capa.jpg" width="1080" height="1920" preload="none" playsinline controls aria-label="Vídeo de apresentação do Bingola, de 1 minuto e 24 segundos, com música e textos na tela"></video>
+        <button class="tocar" id="tocar" type="button" hidden aria-label="Assistir ao vídeo, com som"><span class="botao cheio"><svg width="18" height="20" viewBox="0 0 20 22" aria-hidden="true"><path d="M3 2.5v17L18 11z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>Assistir</span></button>
+      </div>
+    </div>
+  </section>
 
   <section id="como-funciona" class="claro">
     <div class="wrap">
@@ -288,5 +315,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <span>Apresentação por Alany Cruz</span>
   </div>
 </footer>
+<script>
+// Capa com o botão no estilo da página; sem JavaScript, ficam os controles normais do navegador.
+(() => {
+  const v = document.getElementById('filme'), b = document.getElementById('tocar');
+  const capa = () => { v.controls = false; b.hidden = false; };
+  capa();
+  b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.focus({ preventScroll: true }); v.play().catch(() => {}); });
+  v.addEventListener('ended', () => { if (document.fullscreenElement) document.exitFullscreen(); v.load(); capa(); });
+})();
+</script>
 </body>
 </html>
