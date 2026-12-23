@@ -172,22 +172,35 @@ nav a,.menu-cv summary{min-height:44px;display:inline-flex;align-items:center}
 .aba[aria-pressed="true"]{opacity:1;background:var(--tucupi);border-color:var(--tucupi);color:var(--acai)}
 .aba:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 
-.cartas{position:relative}
-.carta{position:sticky;top:calc(96px + min(var(--i) * 18px, 126px));margin-bottom:56px;border-radius:32px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,3vw,44px);align-items:center;
-  box-shadow:0 30px 60px -25px rgba(0,0,0,.45);transform-origin:50% 0;rotate:var(--r);will-change:transform}
+.cartas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;perspective:1600px}
+.carta{position:relative;border-radius:28px;padding:14px;display:flex;flex-direction:column;gap:20px;box-shadow:10px 12px 0 rgba(0,0,0,.28),0 30px 60px -30px rgba(0,0,0,.5);
+  border:1.5px solid rgba(255,243,218,.22);transition:transform .25s var(--ease),translate .8s var(--ease),opacity .8s var(--ease),box-shadow .3s}
+.carta>div:last-child{padding:0 12px 10px}
+.carta.larga{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto 1fr;column-gap:clamp(20px,3vw,44px);align-items:center}
+.carta.larga>.barra{grid-column:1/-1}
 .carta[hidden]{display:none}
-.carta .img{border-radius:20px;overflow:hidden;background:#fff;padding:8px;transform:rotate(calc(var(--r) * -2));transition:transform .6s var(--mola)}
-.carta .img img{border-radius:14px;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform 1.2s var(--ease)}
-.carta:hover .img{transform:rotate(0) scale(1.02)}
-.carta:hover .img img{transform:scale(1.06)}
+.js .carta{opacity:0;translate:0 70px}
+.js .carta.visto{opacity:1;translate:0 0}
+.carta:hover{box-shadow:16px 20px 0 rgba(0,0,0,.24),0 40px 70px -30px rgba(0,0,0,.55)}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-radius:14px;background:rgba(255,253,247,.9);color:var(--acai);font-size:13px;font-weight:700;letter-spacing:.02em}
+.barra::before{content:"└";opacity:.45}
+.barra::after{content:"[✳]";opacity:.6;transition:rotate .5s var(--mola)}
+*:hover>.barra::after{rotate:180deg}
+/* tela do card: linhas de monitor e a imagem flutuando */
+.carta .img{position:relative;border-radius:18px;overflow:hidden;padding:clamp(18px,3vw,32px);align-self:stretch;display:grid;place-items:center}
+.carta .img::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(rgba(43,16,70,.16) 0 2px,transparent 2px 6px),radial-gradient(120% 80% at 20% 0%,rgba(255,253,247,.35),transparent 60%)}
+.carta .img img{position:relative;border-radius:12px;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:6px solid #fff;box-shadow:0 24px 40px -16px rgba(0,0,0,.5);
+  animation:boia 6s ease-in-out infinite;transition:scale .6s var(--mola)}
+.carta:hover .img img{scale:1.06}
+@keyframes boia{0%,100%{transform:translateY(-6px) rotate(-1.4deg)}50%{transform:translateY(7px) rotate(1.4deg)}}
 .carta .tag{display:inline-block;font-weight:700;font-size:14px;border-radius:999px;padding:7px 16px;margin-bottom:22px}
-.carta b{display:block;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(40px,5.4vw,80px);line-height:.95;letter-spacing:-.03em}
-.carta.dev b{font-size:clamp(34px,4.4vw,64px)}
+.carta b{display:block;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(36px,4.4vw,64px);line-height:.95;letter-spacing:-.03em}
+.carta.larga b{font-size:clamp(40px,5.4vw,80px)}
 .carta .res{margin:14px 0 22px;font-size:18px;max-width:440px}
 .carta h3{margin:0;font-size:22px}
 .carta h3 a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
 /* O link principal cobre o cartão inteiro */
-.carta .abre::after{content:"";position:absolute;inset:0;border-radius:32px;z-index:1}
+.carta .abre::after{content:"";position:absolute;inset:0;border-radius:28px;z-index:1}
 .carta h3 .seta{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid currentColor;transition:transform .4s var(--mola)}
 .carta:hover h3 .seta{transform:rotate(-45deg)}
 .carta .codigo{position:relative;z-index:2;display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:700;font-size:15px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
@@ -207,7 +220,9 @@ nav a,.menu-cv summary{min-height:44px;display:inline-flex;align-items:center}
 .mini .tec{font-size:14px;font-weight:700;color:var(--mata);margin:4px 0 12px}
 .mini .links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:auto;padding-top:8px}
 .mini .links a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-@media (max-width:959px){.carta{grid-template-columns:1fr;position:relative;top:auto;margin-bottom:24px}}
+@media (max-width:959px){.cartas{grid-template-columns:minmax(0,1fr)}.carta.larga{display:flex}}
+/* No celular o nome acompanha a largura do card: "Rankeada" é uma palavra só e não quebra */
+@media (max-width:599px){.carta b,.carta.larga b{font-size:clamp(20px,calc((100vw - 87px) / 8.4),40px)}}
 
 /* Sobre */
 #sobre{padding:120px 0}
@@ -268,6 +283,45 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .js .surge{opacity:1;transform:none}
   .cursor{display:none}
+}
+
+/* Também fiz: mesma moldura de janela */
+.minis{gap:24px}
+.mini{padding:10px 10px 18px;box-shadow:8px 10px 0 rgba(0,0,0,.28);rotate:var(--r,0deg);transition:transform .4s var(--mola),rotate .4s var(--mola),translate .8s var(--ease),opacity .8s}
+.mini:nth-child(odd){--r:-1.4deg}.mini:nth-child(even){--r:1.4deg}
+.mini:hover{rotate:0deg;transform:translateY(-10px) scale(1.02)}
+.mini>:not(.barra){margin-left:14px;margin-right:14px}
+.mini h4{margin-top:18px}
+.mini .barra{background:var(--tucupi)}
+.mini:nth-child(2) .barra{background:var(--coral)}
+.mini:nth-child(3) .barra{background:var(--mata);color:var(--papel)}
+.mini:nth-child(4) .barra{background:var(--acai);color:var(--papel)}
+.js .mini{opacity:0;translate:0 50px}
+.js .mini.visto{opacity:1;translate:0 0}
+
+/* Capa de apresentação: tela real do projeto e o destaque dele em primeiro plano */
+.minis{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:32px}
+.mini{position:relative}
+.capa{position:relative;overflow:hidden;aspect-ratio:16/10;border-radius:16px;margin-top:10px;background:var(--capa)}
+.mini>.capa{margin-left:0;margin-right:0}
+.capa::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,253,247,.2) 1.5px,transparent 2px) 0 0/18px 18px}
+.capa img{height:auto}
+.capa .print{position:absolute;left:7%;top:12%;width:86%;border-radius:10px;border:4px solid #fff;box-shadow:0 22px 36px -14px rgba(0,0,0,.55);transform:rotate(-3deg);transition:transform .6s var(--mola)}
+.capa .frente{position:absolute;right:5%;bottom:7%;transform:rotate(4deg);transition:transform .6s var(--mola)}
+.mini:hover .print{transform:rotate(-1deg) scale(1.03)}
+.mini:hover .frente{transform:rotate(0deg) scale(1.06)}
+.capa .pedra{width:36%;right:auto;left:4%;border-radius:50%;box-shadow:0 0 0 4px #F5C03F,0 18px 30px -8px rgba(0,0,0,.7)}
+.capa .mapa{width:48%;border-radius:10px;border:4px solid #fff;box-shadow:0 18px 30px -8px rgba(0,0,0,.55)}
+.capa .numero{background:var(--tucupi);color:var(--acai);border:3px solid var(--acai);border-radius:16px;padding:10px 16px 12px;box-shadow:5px 6px 0 var(--acai);font-size:15px;font-weight:700;line-height:1.25}
+.capa .numero b{display:block;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(30px,3.2vw,44px);line-height:1.05}
+.mini h4{font-size:clamp(24px,2.2vw,30px)}
+.mini .links a:first-child::after{content:"";position:absolute;inset:0;border-radius:24px}
+.mini .links a+a{position:relative;z-index:1}
+
+@media (prefers-reduced-motion:reduce){
+  .js .carta,.js .mini{opacity:1;translate:none}
+  .capa .print,.capa .frente{transition:none}
+  .carta .img img{animation:none}
 }
 </style>
 </head>
@@ -366,7 +420,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
         <button type="button" class="aba" data-filtro="dados" aria-pressed="false">Dados</button>
       </div>
       <div class="cartas" id="cartas">
-        <article class="carta dev" data-area="dev" style="--i:0;--r:1.2deg;background:#191919;color:#FFF3DA">
+        <article class="carta dev" data-area="dev" style="background:#191919;color:#FFF3DA">
+          <div class="barra" aria-hidden="true">brio.projeto</div>
           <div class="img" style="background:#2e2e2e"><img src="assets/brio-preview.png" alt="Prévia do Brio: tela inicial com a agenda das disputas do dia" loading="lazy"></div>
           <div>
             <span class="tag" style="background:#1AFE09;color:#191919">C# · Blazor · Azure</span>
@@ -376,7 +431,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
             <a class="codigo" href="https://briojogos.com.br" target="_blank" rel="noopener">Acessar o sistema</a>
           </div>
         </article>
-        <article class="carta dev" data-area="dev" style="--i:1;--r:-1.2deg;background:#1E2340;color:#FBEBC4">
+        <article class="carta dev" data-area="dev" style="background:#3B1450;color:#FFF6E5">
+          <div class="barra" aria-hidden="true">bingola.projeto</div>
+          <div class="img" style="background:#FFC93C"><img src="assets/bingola-preview.png" alt="Prévia do Bingola: o painel do bingo na TV e uma carta de revés aberta no celular" loading="lazy"></div>
+          <div>
+            <span class="tag" style="background:#FFC93C;color:#3B1450">C# · Blazor · Azure</span>
+            <b>Bingola</b>
+            <p class="res">Bingo de festa da Deflagra Tecnologia: as pedras saem na TV, cada pessoa entra pelo celular com um QR code e algumas casas escondem cartas de sorte ou de revés.</p>
+            <h3><a class="abre" href="bingola/">Ver apresentação <span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></h3>
+            <a class="codigo" href="https://lively-river-069a99d0f.6.azurestaticapps.net" target="_blank" rel="noopener">Jogar agora</a>
+          </div>
+        </article>
+        <article class="carta dev" data-area="dev" style="background:#1E2340;color:#FBEBC4">
+          <div class="barra" aria-hidden="true">bilontra.projeto</div>
           <div class="img" style="background:#FBF3DC"><img src="assets/bilontra-preview.png" alt="Prévia do Bilontra: três telas do jogo no celular, com a lontra de chapéu-coco e a revelação da definição verdadeira" loading="lazy"></div>
           <div>
             <span class="tag" style="background:#B02F26;color:#FFFFFF">Node.js · Socket.IO · Azure</span>
@@ -387,7 +454,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
             <p class="aviso">O primeiro acesso pode demorar alguns segundos.</p>
           </div>
         </article>
-        <article class="carta dev" data-area="dev" style="--i:2;--r:1.2deg;background:#3C8C8A;color:#FFF3DA">
+        <article class="carta dev" data-area="dev" style="background:#3C8C8A;color:#FFF3DA">
+          <div class="barra" aria-hidden="true">rankeada.projeto</div>
           <div class="img" style="background:#F2ECE1"><img src="assets/rankeada-preview.png" alt="Prévia do Rankeada: três telas do jogo no celular, com o leque de cartas coloridas" loading="lazy"></div>
           <div>
             <span class="tag" style="background:#17181F;color:#FFF3DA">Node.js · Socket.IO · Azure</span>
@@ -398,7 +466,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
             <p class="aviso">O primeiro acesso pode demorar alguns segundos.</p>
           </div>
         </article>
-        <article class="carta" data-area="dados" style="--i:3;--r:-1.2deg;background:#FFC21A;color:#2B1046">
+        <article class="carta" data-area="dados" style="background:#FFC21A;color:#2B1046">
+          <div class="barra" aria-hidden="true">rais.projeto</div>
           <div class="img"><img src="assets/rais-preview.png" alt="Prévia do projeto Emprego formal no Pará (RAIS)" loading="lazy"></div>
           <div>
             <span class="tag" style="background:#2B1046;color:#FFC21A">dbt · BigQuery · Power BI</span>
@@ -407,7 +476,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
             <h3><a class="abre" href="https://alany.dev.br/rais-para-analytics/" target="_blank" rel="noopener">Emprego formal no Pará (RAIS) <span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></h3>
           </div>
         </article>
-        <article class="carta" data-area="dados" style="--i:4;--r:1.2deg;background:#0F6B4A;color:#FFF3DA">
+        <article class="carta" data-area="dados" style="background:#0F6B4A;color:#FFF3DA">
+          <div class="barra" aria-hidden="true">agro.projeto</div>
           <div class="img"><img src="assets/agro-preview.png" alt="Prévia do projeto Agro no Pará" loading="lazy"></div>
           <div>
             <span class="tag" style="background:#FFF3DA;color:#0F6B4A">IBGE · Python · Pandas</span>
@@ -420,10 +490,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       <div class="tambem">
         <h3 class="surge">Também fiz</h3>
         <ul class="minis">
-          <li class="mini" data-area="dados"><h4>Boto Café</h4><p class="tec">RFM · Python · Streamlit</p><p>Segmentação de clientes que mostra quem vale investir e quem está sumindo. Dados fictícios.</p><div class="links"><a href="https://alany.dev.br/boto-cafe/dashboard/" target="_blank" rel="noopener" aria-label="Ver dashboard: Boto Café">Ver dashboard</a></div></li>
-          <li class="mini" data-area="dev"><h4>Bingola</h4><p class="tec">JavaScript · HTML · CSS</p><p>Sorteador de bingo com visual de cassino, som e voz que anuncia cada número.</p><div class="links"><a href="https://bingola.vercel.app" target="_blank" rel="noopener" aria-label="Ver demo: Bingola">Ver demo</a><a href="https://github.com/lanybcr/bingola" target="_blank" rel="noopener" aria-label="Ver o código: Bingola">Ver o código</a></div></li>
-          <li class="mini" data-area="dados"><h4>Zoop Megastore</h4><p class="tec">Python · MySQL · Power BI</p><p>Vendas de um e-commerce, do CSV à recomendação para a diretoria. Dados fictícios.</p><div class="links"><a href="https://alany.dev.br/zoop-megastore-analise/" target="_blank" rel="noopener" aria-label="Ver análise: Zoop Megastore">Ver análise</a></div></li>
-          <li class="mini" data-area="dados"><h4>Distribuidora Aurora</h4><p class="tec">Dashboard · HTML</p><p>Painel de recebimentos que revela um risco: 65,8% do valor vem de só 3 clientes. Dados fictícios.</p><div class="links"><a href="https://alany.dev.br/Dashboard-Distribuidora-Aurora/Painel_Aurora.html" target="_blank" rel="noopener" aria-label="Ver painel: Distribuidora Aurora">Ver painel</a></div></li>
+          <li class="mini" data-area="dados"><div class="barra" aria-hidden="true">boto-cafe.projeto</div>
+            <div class="capa" style="--capa:#2D5F4E"><img class="print" src="assets/capa-boto.webp" width="1100" height="619" alt="Prévia do Boto Café: painel com receita, pedidos e gráfico de receita por mês" loading="lazy"><div class="frente numero"><b>30,3%</b>dos clientes em risco</div></div>
+            <h4>Boto Café</h4><p class="tec">RFM · Python · Streamlit</p><p>Segmentação de clientes que mostra quem vale investir e quem está sumindo. Dados fictícios.</p><div class="links"><a href="https://alany.dev.br/boto-cafe/dashboard/" target="_blank" rel="noopener" aria-label="Ver dashboard: Boto Café">Ver dashboard</a></div></li>
+          <li class="mini" data-area="dev"><div class="barra" aria-hidden="true">bingo.projeto</div>
+            <div class="capa" style="--capa:#8A1530"><img class="print" style="left:24%;width:70%" src="assets/capa-bingola.webp" width="1018" height="926" alt="Prévia do sorteador Bingo: rodada em andamento, com a pedra 31 sorteada e o painel de 90 números" loading="lazy"><img class="frente pedra" src="assets/capa-bingola-pedra.webp" width="390" height="390" alt="" loading="lazy"></div>
+            <h4>Bingo</h4><p class="tec">JavaScript · HTML · CSS</p><p>Sorteador de bingo com visual de cassino, som e voz que anuncia cada número.</p><div class="links"><a href="https://bingola.vercel.app" target="_blank" rel="noopener" aria-label="Ver demo: Bingo">Ver demo</a><a href="https://github.com/lanybcr/bingo" target="_blank" rel="noopener" aria-label="Ver o código: Bingo">Ver o código</a></div></li>
+          <li class="mini" data-area="dados"><div class="barra" aria-hidden="true">zoop.projeto</div>
+            <div class="capa" style="--capa:#128CFF"><img class="print" src="assets/capa-zoop.webp" width="1100" height="619" alt="Prévia da análise da Zoop Megastore: painel de faturamento por mês, produto e estado" loading="lazy"><img class="frente mapa" src="assets/capa-zoop-mapa.webp" width="700" height="378" alt="" loading="lazy"></div>
+            <h4>Zoop Megastore</h4><p class="tec">Python · MySQL · Power BI</p><p>Vendas de um e-commerce, do CSV à recomendação para a diretoria. Dados fictícios.</p><div class="links"><a href="https://alany.dev.br/zoop-megastore-analise/" target="_blank" rel="noopener" aria-label="Ver análise: Zoop Megastore">Ver análise</a></div></li>
+          <li class="mini" data-area="dados"><div class="barra" aria-hidden="true">aurora.projeto</div>
+            <div class="capa" style="--capa:#B9771E"><img class="print" src="assets/capa-aurora.webp" width="1100" height="773" alt="Prévia do painel da Distribuidora Aurora: total recebido no semestre e caixa por mês e por região" loading="lazy"><div class="frente numero"><b>65,8%</b>do valor em só 3 clientes</div></div>
+            <h4>Distribuidora Aurora</h4><p class="tec">Dashboard · HTML</p><p>Painel de recebimentos que revela um risco: 65,8% do valor vem de só 3 clientes. Dados fictícios.</p><div class="links"><a href="https://alany.dev.br/Dashboard-Distribuidora-Aurora/Painel_Aurora.html" target="_blank" rel="noopener" aria-label="Ver painel: Distribuidora Aurora">Ver painel</a></div></li>
         </ul>
       </div>
       <p class="mais surge"><a class="pilula" href="https://github.com/lanybcr?tab=repositories" target="_blank" rel="noopener">Ver todos os repositórios</a></p>
@@ -506,6 +584,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   }), { threshold: .25 });
   document.querySelectorAll('.surge').forEach(el => io.observe(el));
 
+  const ioCedo = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('visto');
+    ioCedo.unobserve(e.target);
+  }), { threshold: .12 });
+  document.querySelectorAll('.carta,.mini').forEach(el => ioCedo.observe(el));
+
   const secoes = [...document.querySelectorAll('[data-bg]')];
   const cor = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) {
@@ -522,39 +607,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     const y = scrollY;
     header.classList.toggle('some', y > ultimo && y > 200);
     ultimo = y;
-    empilha();
   }, { passive: true });
 
-  // Postais encolhem quando o próximo cobre
   const listaCartas = [...document.querySelectorAll('.carta')];
-  const visiveis = () => listaCartas.filter(c => !c.hidden);
-  function empilha() {
-    if (calmo || innerWidth <= 760) return;
-    const lista = visiveis();
-    lista.forEach((c, i) => {
-      const prox = lista[i + 1];
-      if (!prox) return;
-      const a = c.getBoundingClientRect(), b = prox.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, (a.bottom - b.top) / a.height));
-      c.style.transform = `scale(${1 - p * .06})`;
-      c.style.filter = `brightness(${1 - p * .25})`;
-    });
-  }
 
   // Abas: filtram os postais sem tirar ninguém da mesma grade
   const minis = [...document.querySelectorAll('.mini')];
   const abas = [...document.querySelectorAll('.aba')];
   function filtra(f) {
-    let i = 0;
     listaCartas.forEach(c => {
       const mostra = f === 'todos' || c.dataset.area === f;
       c.hidden = !mostra;
-      c.style.transform = ''; c.style.filter = '';
-      if (mostra) c.style.setProperty('--i', i++);
+      c.classList.remove('larga');
     });
+    const lista = listaCartas.filter(c => !c.hidden);
+    if (lista.length % 2) lista[0].classList.add('larga');
     minis.forEach(m => { m.hidden = !(f === 'todos' || m.dataset.area === f); });
     abas.forEach(a => a.setAttribute('aria-pressed', String(a.dataset.filtro === f)));
-    empilha();
   }
   abas.forEach(a => a.addEventListener('click', () => filtra(a.dataset.filtro)));
   filtra('todos');
@@ -579,6 +648,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     postal.style.transform = `rotate(1.5deg) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
   });
   pilha.addEventListener('mouseleave', () => { postal.style.transform = 'rotate(1.5deg)'; });
+
+  // Cards inclinam seguindo o mouse
+  document.querySelectorAll('.carta').forEach(c => {
+    c.addEventListener('mousemove', e => {
+      const r = c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = `rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+    });
+    c.addEventListener('mouseleave', () => { c.style.transform = ''; });
+  });
 
   // Cursor
   const cur = document.querySelector('.cursor');

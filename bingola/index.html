@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingola — Apresentação · Alany Cruz</title>
+<meta name="description" content="Bingola: bingo de festa com cartas de sorte e revés. As pedras saem na TV, cada pessoa acompanha a própria cartela no celular e algumas casas escondem uma carta.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Bingola — o bingo em que a pedra pode virar sorte ou revés">
+<meta property="og:description" content="Bingo de festa com 158 cartas de sorte e revés. As pedras saem na TV e cada pessoa entra pelo celular, com um QR code.">
+<meta name="theme-color" content="#FFF6E5">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Baloo+2:wght@800&family=Nunito:wght@500;700;900&family=Saira:wght@400;500&display=swap">
+<style>
+/* Visual do próprio jogo, "Quermesse Paraense": papel, açaí, mandioca, folha e urucum,
+   com contorno grosso e sombra dura. O selo e o rodapé da Deflagra seguem a página do Brio. */
+:root{--papel:#FFF6E5;--papel2:#FFEFD2;--acai:#3B1450;--suave:#6B4A7A;--mandioca:#FFC93C;--branco:#fff;--linha:#E3D3C0;
+  --rio:#1F6F92;--pitaya:#C22768;--folha:#1F7A45;--urucum:#C93A23;--roxo:#6B2C91;
+  --sorte:#C4F0D0;--sorte2:#7FD79B;--reves:#F79C8B;--reves2:#E5694F;
+  --borda:3px solid var(--acai);--sombra:5px 6px 0 var(--acai);--sombra-p:3px 4px 0 var(--acai)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--acai);font-family:'Nunito',sans-serif;font-weight:500;font-size:18px;line-height:1.6}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;font-weight:800;line-height:1.02;text-wrap:balance}
+:focus-visible{outline:3px solid var(--rio);outline-offset:3px}
+
+/* Topo */
+.barra{position:sticky;top:0;z-index:10;background:rgba(255,246,229,.94);backdrop-filter:blur(8px);border-bottom:var(--borda)}
+.barra .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
+.voltar{text-decoration:none;font-weight:700;font-size:15px;color:var(--suave);display:inline-flex;align-items:center;min-height:44px}
+.voltar svg{margin-right:8px}
+.voltar:hover{color:var(--acai)}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:900;font-size:17px;padding:12px 24px;min-height:48px;border-radius:14px;border:var(--borda);box-shadow:var(--sombra-p);transition:transform .1s,box-shadow .1s}
+.botao.cheio{background:var(--mandioca)}
+.botao.vazado{background:var(--branco)}
+.botao:hover{transform:translate(-1px,-2px);box-shadow:var(--sombra)}
+.botao:active{transform:translate(3px,4px);box-shadow:none}
+.barra .botao{padding:6px 16px;font-size:15px;min-height:44px}
+@media (max-width:599px){.voltar span{display:none}.acoes .botao{flex:1 1 100%}}
+
+/* Bandeirinhas */
+.bandeirinhas{height:34px;border-top:2px solid rgba(59,20,80,.5);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='204' height='30'%3E%3Cpath fill='%232E86AB' d='M4 0h26L17 30z'/%3E%3Cpath fill='%23D6337A' d='M38 0h26L51 30z'/%3E%3Cpath fill='%232E9E5B' d='M72 0h26L85 30z'/%3E%3Cpath fill='%23E94F37' d='M106 0h26l-13 30z'/%3E%3Cpath fill='%23FFC93C' d='M140 0h26l-13 30z'/%3E%3Cpath fill='%236B2C91' d='M174 0h26l-13 30z'/%3E%3C/svg%3E") repeat-x center top}
+
+/* Abertura */
+.abre{padding:clamp(28px,5vw,56px) 0 clamp(56px,8vw,96px)}
+/* Selo da Deflagra: igual ao da página do Brio, com o fundo escuro que o logo pede */
+.selo{display:inline-flex;align-items:center;gap:8px;font-family:'Saira',sans-serif;font-size:14px;font-weight:500;color:#a9a9a9;background:#121212;border:1px solid #2e2e2e;border-radius:999px;padding:6px 16px 6px 10px;margin-bottom:28px}
+.df-ic{width:30px;height:auto}
+.df{font-family:'Audiowide',sans-serif;font-weight:400;color:#fff;letter-spacing:.01em}
+.df i{font-style:normal;color:#8ced40}
+.marca{width:clamp(230px,28vw,330px);height:auto}
+.abre h1{font-size:clamp(40px,6.2vw,80px);margin:22px 0 18px;max-width:940px}
+.abre h1 .s{color:var(--folha)}
+.abre h1 .r{color:var(--urucum)}
+.abre p.lead{font-size:clamp(18px,2vw,21px);color:var(--suave);max-width:740px;margin:0 0 30px}
+.acoes{display:flex;flex-wrap:wrap;gap:14px}
+
+/* TV com o celular na frente */
+.cena{position:relative;margin:56px 0 0;padding:0 clamp(0px,7vw,90px) clamp(20px,4vw,48px) 0}
+.tv,.cel{margin:0;border:var(--borda);overflow:hidden;background:var(--papel);box-shadow:var(--sombra)}
+.tv{border-radius:22px}
+.cel{border-radius:28px}
+.tv img,.cel img{width:100%}
+.cena .cel{position:absolute;right:0;bottom:0;width:23%;border-radius:clamp(12px,2.4vw,28px)}
+.legenda{font-size:15px;color:var(--suave);margin:18px 0 0}
+
+/* Seções */
+section{padding:clamp(56px,8vw,96px) 0;border-top:var(--borda)}
+section.claro{background:var(--papel2)}
+.rotulo{display:inline-block;font-size:14px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:var(--mandioca);border:2px solid var(--acai);border-radius:999px;padding:3px 14px;margin-bottom:18px}
+section h2{font-size:clamp(34px,4.8vw,58px);margin:0 0 16px}
+section .intro{color:var(--suave);max-width:760px;margin:0 0 40px}
+
+/* Passos: uma bola por passo */
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media (max-width:1023px){.passos{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:599px){.passos{grid-template-columns:1fr}}
+.passo{background:var(--branco);border:var(--borda);border-radius:22px;box-shadow:var(--sombra);padding:22px}
+.bola{width:68px;height:68px;border-radius:50%;background:var(--c);border:3px solid var(--acai);box-shadow:var(--sombra-p);display:grid;place-items:center;margin-bottom:18px}
+.bola b{width:42px;height:42px;border-radius:50%;background:var(--branco);border:2px solid var(--acai);display:grid;place-items:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px;line-height:1}
+.passo h3{font-size:25px;margin:0 0 8px}
+.passo p{margin:0;color:var(--suave);font-size:16px}
+
+/* Cartas em forma de bilhete de rifa, como no jogo */
+.bilhetes{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;align-items:start}
+@media (max-width:799px){.bilhetes{grid-template-columns:1fr}}
+.bilhete{border:var(--borda);border-radius:16px;box-shadow:var(--sombra);overflow:hidden;background:var(--f)}
+.bilhete .topo{background:var(--t);border-bottom:3px dashed var(--acai);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:19px;padding:8px 22px}
+.bilhete .corpo{padding:20px 22px 24px}
+.bilhete h3{font-size:30px;margin:0 0 8px}
+.bilhete p{margin:0;font-size:17px;font-weight:700}
+.bilhete p+p{border-top:2px solid var(--acai);margin-top:14px;padding-top:14px}
+.sorte{--f:var(--sorte);--t:var(--sorte2)}
+.reves{--f:var(--reves);--t:var(--reves2)}
+.ritmo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+@media (max-width:799px){.ritmo{grid-template-columns:1fr}}
+.ritmo div{background:var(--branco);border:var(--borda);border-radius:18px;padding:18px 20px}
+.ritmo b{display:block;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;line-height:1.1;margin-bottom:4px}
+.ritmo span{color:var(--suave);font-size:16px}
+
+/* Galeria */
+.galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(24px,3vw,36px)}
+.galeria.fones{grid-template-columns:repeat(3,1fr);margin-top:clamp(32px,4vw,52px)}
+@media (max-width:799px){.galeria{grid-template-columns:1fr}.galeria.fones{grid-template-columns:1fr;max-width:360px;margin-left:auto;margin-right:auto}}
+.galeria figure{margin:0}
+.galeria figcaption{font-size:15px;color:var(--suave);margin-top:18px}
+.galeria figcaption b{color:var(--acai)}
+
+/* Decisões */
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.lista li{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:baseline;background:var(--branco);border:var(--borda);border-radius:18px;padding:18px 22px}
+.lista b{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;line-height:1.1}
+.lista span{color:var(--suave);font-size:16px}
+@media (max-width:799px){.lista li{grid-template-columns:1fr;gap:4px}}
+
+.selos{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0;padding:0;list-style:none}
+.selos li{font-size:15px;font-weight:900;background:var(--branco);border:2px solid var(--acai);border-radius:999px;padding:5px 14px}
+
+.fim{text-align:center}
+.fim h2{margin-bottom:26px}
+.fim .acoes{justify-content:center}
+/* Rodapé da Deflagra: igual ao da página do Brio */
+footer{padding:32px 0;background:#121212;border-top:1px solid #2e2e2e;font-family:'Saira',sans-serif;font-weight:400;font-size:14px;color:#a9a9a9}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="wrap">
+    <a class="voltar" href="../#projetos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Portfólio<span>&nbsp;de Alany Cruz</span></a>
+    <a class="botao cheio" href="https://lively-river-069a99d0f.6.azurestaticapps.net" target="_blank" rel="noopener">Jogar agora</a>
+  </div>
+</header>
+<div class="bandeirinhas" aria-hidden="true"></div>
+
+<main>
+  <div class="abre">
+    <div class="wrap">
+      <span class="selo">Um projeto da <img class="df-ic" src="img/deflagra-icone.svg" alt=""><span class="df"><i>D</i>eflagra Tecnologia</span></span>
+      <img class="marca" src="img/logo.svg" alt="Bingola" width="560" height="146">
+      <h1>O bingo em que a pedra pode virar <span class="s">sorte</span> ou <span class="r">revés</span>.</h1>
+      <p class="lead">O Bingola é um bingo de festa. As pedras saem na TV, cada pessoa acompanha a própria cartela no celular e algumas casas escondem uma carta: pode ser uma casa marcada de presente ou um desafio para cumprir na frente de todo mundo.</p>
+      <div class="acoes">
+        <a class="botao cheio" href="https://lively-river-069a99d0f.6.azurestaticapps.net" target="_blank" rel="noopener">Jogar agora
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a class="botao vazado" href="#como-funciona">Como funciona</a>
+      </div>
+
+      <div class="cena">
+        <figure class="tv"><img src="img/bingo.png" alt="Tela do Bingola na TV: a pedra G 57 em destaque, o botão Sortear pedra e o painel de 1 a 75 com as pedras que já saíram" width="1920" height="1080"></figure>
+        <figure class="cel"><img src="img/cartela.png" alt="A mesma partida no celular de uma jogadora, com a cartela dela e as casas de sorte e revés" width="780" height="1688"></figure>
+      </div>
+      <p class="legenda">A mesma rodada na TV e no celular de uma jogadora. Partida de demonstração.</p>
+    </div>
+  </div>
+
+  <section id="como-funciona" class="claro">
+    <div class="wrap">
+      <span class="rotulo">Como funciona</span>
+      <h2>Do QR code ao grito de bingo</h2>
+      <p class="intro">Uma pessoa é o host: abre o jogo na TV ou no computador, sorteia as pedras e confere quem bateu. O resto da turma joga com a cartela de papel, com o celular ou com os dois.</p>
+      <ol class="passos">
+        <li class="passo"><span class="bola" style="--c:#2E86AB"><b>1</b></span><h3>Aponte a câmera</h3><p>A TV mostra um QR code. Cada pessoa entra pelo celular e copia os 24 números da sua cartela de papel.</p></li>
+        <li class="passo"><span class="bola" style="--c:#D6337A"><b>2</b></span><h3>Combinem a rodada</h3><p>A turma escolhe se vale linha, coluna ou cartela cheia, a intensidade das cartas e quais tipos de carta entram.</p></li>
+        <li class="passo"><span class="bola" style="--c:#2E9E5B"><b>3</b></span><h3>Sorteie a pedra</h3><p>Se o número cair numa casa premiada de alguém, a carta abre na TV e no celular dessa pessoa.</p></li>
+        <li class="passo"><span class="bola" style="--c:#E94F37"><b>4</b></span><h3>Grite bingo!</h3><p>O celular não avisa ninguém. Quem fechou precisa gritar, e o host confere na tela antes de confirmar.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="rotulo">Sorte e revés</span>
+      <h2>158 cartas que ninguém controla</h2>
+      <p class="intro">São 38 cartas de sorte e 120 de revés. Quem recebe, quem é o alvo e qual pedra se perde: tudo é sorteado pelo sistema, sem botão para escolher ou anular. Boa parte das cartas veio de um formulário respondido pela própria turma, e dá para criar outras dentro do jogo.</p>
+      <div class="bilhetes">
+        <article class="bilhete sorte">
+          <div class="topo">Ana</div>
+          <div class="corpo">
+            <h3>Gol de Placa</h3>
+            <p>Golaço! Você ganha uma casa marcada e um cartão amarelo é perdoado.</p>
+            <p>Ana: marque a 5ª casa da coluna O, presente da sorte!</p>
+          </div>
+        </article>
+        <article class="bilhete reves">
+          <div class="topo">Duda</div>
+          <div class="corpo">
+            <h3>Ultimato: Vendedor de TV</h3>
+            <p>Livramento: fazer propaganda de um objeto da casa como vendedor de televisão. 30 segundos.</p>
+            <p>Se não cumprir: desmarque a 2ª casa da coluna O.</p>
+          </div>
+        </article>
+      </div>
+      <div class="ritmo">
+        <div><b>Calma</b><span>Uma carta a cada 5 pedras, mais ou menos. O foco é o bingo.</span></div>
+        <div><b>Normal</b><span>Uma carta a cada 3 pedras. Metade bingo, metade bagunça.</span></div>
+        <div><b>Caótica</b><span>Uma carta a cada 2 pedras. Ninguém sai ileso.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="claro">
+    <div class="wrap">
+      <span class="rotulo">Telas</span>
+      <h2>Uma rodada, da entrada à festa</h2>
+      <p class="intro">Letras grandes para ler do sofá na TV, e uma versão própria para o celular. As telas são de uma partida de demonstração com oito pessoas.</p>
+      <div class="galeria">
+        <figure>
+          <div class="tv"><img src="img/qr.png" alt="Cadastro do Bingola na TV: QR code, código da sala e o nome das oito pessoas que já entraram" loading="lazy" width="1920" height="1080"></div>
+          <figcaption><b>Entrada.</b> Quem lê o QR code aparece na lista na hora. Sem câmera, dá para digitar o código.</figcaption>
+        </figure>
+        <figure>
+          <div class="tv"><img src="img/jogadores.png" alt="Aba Jogadores do Bingola: oito cartelas sem números, com o lugar das casas de sorte e de revés" loading="lazy" width="1920" height="1080"></div>
+          <figcaption><b>Jogadores.</b> Todo mundo vê onde está a sorte e o revés de cada um, mas não os números.</figcaption>
+        </figure>
+        <figure>
+          <div class="tv"><img src="img/conferencia.png" alt="Conferência do bingo de Caio, com os números só da linha que fechou" loading="lazy" width="1920" height="1080"></div>
+          <figcaption><b>Conferência.</b> Se a pessoa bateu, aparecem os números só da linha ou coluna que fechou.</figcaption>
+        </figure>
+        <figure>
+          <div class="tv"><img src="img/festa.png" alt="Comemoração do Bingola: cinco bolas formam a palavra bingo acima do nome de Caio" loading="lazy" width="1920" height="1080"></div>
+          <figcaption><b>Bingo!</b> O host confirma e a TV comemora com o nome de quem ganhou.</figcaption>
+        </figure>
+      </div>
+      <div class="galeria fones">
+        <figure>
+          <div class="cel"><img src="img/cadastro.png" alt="Cadastro no celular com o nome, os números da cartela e a escolha entre marcar no papel ou no automático" loading="lazy" width="780" height="1688"></div>
+          <figcaption><b>Cadastro.</b> Os números da cartela e o jeito de marcar: no papel ou no automático.</figcaption>
+        </figure>
+        <figure>
+          <div class="cel"><img src="img/carta-sorte.png" alt="Carta de sorte Gol de Placa aberta no celular de Ana" loading="lazy" width="780" height="1688"></div>
+          <figcaption><b>Sorte.</b> Bilhete verde, com o que a pessoa ganhou.</figcaption>
+        </figure>
+        <figure>
+          <div class="cel"><img src="img/carta-reves.png" alt="Carta de revés Vendedor de TV aberta no celular de Duda, com 30 segundos para cumprir o desafio" loading="lazy" width="780" height="1688"></div>
+          <figcaption><b>Revés.</b> Bilhete coral, com o desafio, o tempo e o castigo para quem não cumprir.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="rotulo">Por trás do jogo</span>
+      <h2>Pensado para não parar a festa</h2>
+      <p class="intro">Algumas decisões que não aparecem na tela, mas fazem a noite andar.</p>
+      <ul class="lista">
+        <li><b>Funciona sem internet</b><span>A partida fica guardada no aparelho do host. Se a rede cair, o jogo segue na TV e os celulares se acertam quando ela voltar.</span></li>
+        <li><b>Números em segredo</b><span>A cartela vai só para o celular do dono. Nem o host vê os números de quem se cadastrou pelo QR code.</span></li>
+        <li><b>Ritmo testado</b><span>Uma simulação joga mil partidas por cenário para conferir se as cartas saem na frequência prometida.</span></li>
+        <li><b>Cada turma, um limite</b><span>Bebida, prendas, desafios, perfil e poderes podem ser desligados antes de cada rodada.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="claro">
+    <div class="wrap">
+      <span class="rotulo">Feito com</span>
+      <ul class="selos" aria-label="Tecnologias">
+        <li>C#</li><li>.NET 10</li><li>Blazor WebAssembly</li><li>MudBlazor</li><li>Azure Functions</li><li>Azure Table Storage</li><li>Azure Static Web Apps</li><li>GitHub Actions</li><li>xUnit</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="fim">
+    <div class="wrap">
+      <h2>Quer ver mais do meu trabalho?</h2>
+      <div class="acoes">
+        <a class="botao cheio" href="../#projetos">Voltar ao portfólio</a>
+        <a class="botao vazado" href="../#contato">Falar comigo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Bingola · um projeto da <span class="df"><i>D</i>eflagra Tecnologia</span></span>
+    <span>Apresentação por Alany Cruz</span>
+  </div>
+</footer>
+</body>
+</html>
