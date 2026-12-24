@@ -69,6 +69,7 @@ section .intro{color:var(--txt2);max-width:780px;margin:0 0 40px}
 .video .intro{max-width:520px;margin-bottom:28px}
 .palco{position:relative;width:min(100%,370px);margin:0 auto;aspect-ratio:9/16;background:var(--bg);border:1px solid var(--linha);border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(26,254,9,.18)}
 .palco video{display:block;width:100%;height:100%;object-fit:cover}
+.palco video:fullscreen{object-fit:contain;background:#000}
 .tocar{position:absolute;inset:0;width:100%;border:0;padding:0;background:rgba(18,18,18,.06);cursor:pointer;display:grid;place-items:center;font:inherit}
 .tocar[hidden]{display:none}
 .tocar .botao{font-size:18px;padding:14px 28px 14px 24px}
