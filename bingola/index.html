@@ -131,6 +131,7 @@ section .intro{color:var(--suave);max-width:760px;margin:0 0 40px}
 .lista b{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;line-height:1.1}
 .lista span{color:var(--suave);font-size:16px}
 @media (max-width:799px){.lista li{grid-template-columns:1fr;gap:4px}}
+.queda{font-size:clamp(28px,3.4vw,40px);margin:56px 0 12px}
 
 .selos{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0;padding:0;list-style:none}
 .selos li{font-size:15px;font-weight:900;background:var(--branco);border:2px solid var(--acai);border-radius:999px;padding:5px 14px}
@@ -282,11 +283,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <h2>Pensado para não parar a festa</h2>
       <p class="intro">Algumas decisões que não aparecem na tela, mas fazem a noite andar.</p>
       <ul class="lista">
-        <li><b>Funciona sem internet</b><span>A partida fica guardada no aparelho do host. Se a rede cair, o jogo segue na TV e os celulares se acertam quando ela voltar.</span></li>
         <li><b>Números em segredo</b><span>A cartela vai só para o celular do dono. Nem o host vê os números de quem se cadastrou pelo QR code.</span></li>
         <li><b>Ritmo testado</b><span>Uma simulação joga mil partidas por cenário para conferir se as cartas saem na frequência prometida.</span></li>
         <li><b>Cada turma, um limite</b><span>Bebida, prendas, desafios, perfil e poderes podem ser desligados antes de cada rodada.</span></li>
       </ul>
+      <h3 id="conexao" class="queda">E se a internet cair no meio da festa?</h3>
+      <p class="intro">O jogo nunca espera pela rede. A TV continua, e cada celular se acerta quando a conexão volta.</p>
+      <ol class="passos">
+        <li class="passo"><span class="bola" style="--c:#2E86AB"><b>1</b></span><h3>A TV não para</h3><p>A partida é salva primeiro no aparelho do host. O sorteio e as cartas funcionam sem internet.</p></li>
+        <li class="passo"><span class="bola" style="--c:#D6337A"><b>2</b></span><h3>O envio corre atrás</h3><p>Sem rede, o aparelho do host segue tentando. Quando ela volta, manda aos celulares só o que mudou.</p></li>
+        <li class="passo"><span class="bola" style="--c:#2E9E5B"><b>3</b></span><h3>O celular é reconhecido</h3><p>Ele guarda uma identificação própria e consulta a sala a cada 3 segundos. Na volta, mostra a partida como está agora.</p></li>
+        <li class="passo"><span class="bola" style="--c:#E94F37"><b>4</b></span><h3>Nada para redigitar</h3><p>Se a rede falhar ao enviar a cartela, os 24 números continuam na tela para tentar de novo.</p></li>
+      </ol>
     </div>
   </section>
 
