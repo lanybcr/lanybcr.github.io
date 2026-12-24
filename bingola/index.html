@@ -116,7 +116,21 @@ section .intro{color:var(--suave);max-width:760px;margin:0 0 40px}
 .bilhete p+p{border-top:2px solid var(--acai);margin-top:14px;padding-top:14px}
 .sorte{--f:var(--sorte);--t:var(--sorte2)}
 .reves{--f:var(--reves);--t:var(--reves2)}
-.ritmo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.bilhete-nota{margin:20px 0 0;font-size:16px;color:var(--suave)}
+.bilhete-nota b{color:var(--acai)}
+.sub{font-size:clamp(26px,3vw,36px);margin:clamp(48px,6vw,72px) 0 10px}
+.sub+p{color:var(--suave);max-width:760px;margin:0 0 26px}
+.passos.tres{grid-template-columns:repeat(3,1fr)}
+@media (max-width:899px){.passos.tres{grid-template-columns:1fr}}
+/* Casas da cartela, com o selo de sorte ou revés no canto, como no celular */
+.casas{display:flex;gap:10px;height:68px;align-items:center;margin-bottom:18px}
+.casas span{position:relative;width:52px;height:52px;display:grid;place-items:center;background:var(--papel);border:2px solid #CDB8CF;border-radius:12px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;line-height:1}
+.casas i{position:absolute;top:-10px;right:-10px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--acai);color:#fff}
+.casas .v{background:var(--folha)}
+.casas .p{background:var(--urucum)}
+.casas .saiu{background:var(--acai);border-color:var(--acai);color:#fff}
+.mini-carta{width:104px;height:62px;border:var(--borda);border-radius:10px;background:linear-gradient(var(--reves2) 0 16px,var(--acai) 16px 18px,var(--reves) 18px);box-shadow:var(--sombra-p);display:grid;place-items:end center;padding-bottom:5px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px;line-height:1}
+.ritmo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media (max-width:799px){.ritmo{grid-template-columns:1fr}}
 .ritmo div{background:var(--branco);border:var(--borda);border-radius:18px;padding:18px 20px}
 .ritmo b{display:block;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;line-height:1.1;margin-bottom:4px}
@@ -218,7 +232,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="wrap">
       <span class="rotulo">Sorte e revés</span>
       <h2>158 cartas que ninguém controla</h2>
-      <p class="intro">São 38 cartas de sorte e 120 de revés. Quem recebe, quem é o alvo e qual pedra se perde: tudo é sorteado pelo sistema, sem botão para escolher ou anular. Boa parte das cartas veio de um formulário respondido pela própria turma, e dá para criar outras dentro do jogo.</p>
+      <p class="intro">São 38 cartas de sorte e 120 de revés. Elas mexem na cartela, nas regras e nas pessoas, e tudo é sorteado pelo sistema: quem recebe, quem é o alvo e qual casa se ganha ou se perde. Ninguém escolhe, nem o host.</p>
+
+      <h3 class="sub" style="margin-top:0">Quando uma carta sai</h3>
+      <ol class="passos tres">
+        <li class="passo"><div class="casas" aria-hidden="true"><span>12</span><span>29<i class="v"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.7 7.2.7-5.4 4.9 1.6 7.2L12 17.8l-6.4 3.7 1.6-7.2L1.8 9.4 9 8.7z"/></svg></i></span><span>45<i class="p"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14 1L4 14h7l-1 9 10-13h-7z"/></svg></i></span></div><h3>As casas são sorteadas</h3><p>Quando a rodada começa, o sistema espalha casas premiadas pelas cartelas. A estrela é sorte e o raio é revés. Dá para ver onde elas estão, mas não qual carta vem.</p></li>
+        <li class="passo"><div class="casas" aria-hidden="true"><span>12</span><span>29<i class="v"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.7 7.2.7-5.4 4.9 1.6 7.2L12 17.8l-6.4 3.7 1.6-7.2L1.8 9.4 9 8.7z"/></svg></i></span><span class="saiu">45<i class="p"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14 1L4 14h7l-1 9 10-13h-7z"/></svg></i></span></div><h3>A pedra cai em uma delas</h3><p>Saiu o 45 e ele é uma casa premiada sua? A carta é sua. Se a mesma pedra premiar mais gente, cada pessoa recebe uma, e elas aparecem em fila.</p></li>
+        <li class="passo"><div class="casas" aria-hidden="true"><div class="mini-carta">!</div></div><h3>A carta abre resolvida</h3><p>Ela já chega com o nome de quem foi atingido e o que fazer. Quem joga no automático vê a cartela mudar sozinha; quem joga no papel segue a instrução.</p></li>
+      </ol>
+
+      <h3 class="sub">Como ler uma carta</h3>
+      <p>Verde é sorte, coral é revés. No topo fica o nome de quem recebeu e, no fim, o que muda na cartela.</p>
       <div class="bilhetes">
         <article class="bilhete sorte">
           <div class="topo">Ana</div>
@@ -237,6 +261,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           </div>
         </article>
       </div>
+      <p class="bilhete-nota"><b>O ultimato dá uma saída.</b> Cumpriu o livramento a tempo, nada acontece. Não cumpriu, vale o castigo que já está escrito na carta. Quem julga é a turma: o sistema mostra o relógio, mas não decide.</p>
+
+      <h3 class="sub">O que uma carta pode fazer</h3>
+      <p>Os nomes entre parênteses são de cartas do jogo.</p>
+      <ul class="lista">
+        <li><b>Mexer nas pedras</b><span>Marca uma casa de presente (Pedra Coringa), tira uma pedra já marcada ou faz as próximas duas não valerem (Preso). Pedra queimada não pode ser marcada de novo.</span></li>
+        <li><b>Pedir um desafio</b><span>Cantar 15 segundos de uma música (Karaokê Relâmpago), fazer uma conta em 5 segundos (Conta de Cabeça) ou perder uma pedra.</span></li>
+        <li><b>Guardar um poder</b><span>Fica com a pessoa e age sozinho na hora certa: bloqueia o próximo revés (Escudo), manda para outra pessoa (Desvio) ou transforma em sorte (Bênção).</span></li>
+        <li><b>Mirar em um grupo</b><span>Vale para todos que se encaixam, e não só para quem tirou: signo (Touro Teimoso), time (Botafogo) ou roupa preta. O perfil é opcional; quem não preenche fica de fora.</span></li>
+        <li><b>Dificultar o bingo</b><span>A pessoa passa a ganhar só com linha (Só Linhas), só com coluna, ou precisa fechar uma a mais. Cartela cheia continua valendo.</span></li>
+        <li><b>Dar cartão amarelo</b><span>Como no futebol: um é aviso, dois tiram a pessoa do bingo. Ele continua valendo nas rodadas seguintes.</span></li>
+      </ul>
+
+      <h3 class="sub">A turma escolhe o tom</h3>
+      <p>Antes de cada rodada dá para escolher a intensidade e desligar tipos de carta, como bebida ou prendas. Boa parte das cartas veio de um formulário respondido pela própria turma, e dá para criar outras dentro do jogo.</p>
       <div class="ritmo">
         <div><b>Calma</b><span>Uma carta a cada 5 pedras, mais ou menos. O foco é o bingo.</span></div>
         <div><b>Normal</b><span>Uma carta a cada 3 pedras. Metade bingo, metade bagunça.</span></div>
