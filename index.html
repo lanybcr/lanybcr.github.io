@@ -326,7 +326,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   .carta .img img{animation:none}
 }
 
-/* Gatinho espião: fica na borda de baixo e nunca recebe clique */
+/* Arrascaeta, o gatinho espião: fica na borda de baixo e nunca recebe clique */
 .gato{position:fixed;left:0;bottom:0;width:86px;height:79px;z-index:54;pointer-events:none;overflow:visible;transition:opacity .3s}
 .gato .corpo{position:absolute;inset:0;transform:translateY(110%);transition:transform .45s var(--mola)}
 .gato.espia .corpo{transform:translateY(0)}
@@ -338,10 +338,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .gato.atento .oe{transform:rotate(-7deg) scaleY(1.14)}
 .gato.atento .od{transform:rotate(7deg) scaleY(1.14)}
 .gato .palpebra{transition:transform .22s var(--ease)}
-.gato .pe{transform:translateY(-14px)}
+.gato .pe{transform:translateY(-15px)}
+.gato.dorme .iris,.gato.pisca .iris,.gato.dorme .cilio,.gato.pisca .cilio{opacity:0}
 .gato.atento .pe{transform:translateY(-20px)}
-.gato.pisca .pe{transform:translateY(0);transition-duration:.07s}
-.gato.dorme .pe{transform:translateY(-1px);transition-duration:.6s}
+.gato.pisca .pe{transform:translateY(-7px);transition-duration:.07s}
+.gato.dorme .pe{transform:translateY(-7px);transition-duration:.6s}
 .gato .boca-aberta{opacity:0;transition:opacity .15s}
 .gato.feliz .boca-aberta{opacity:1}
 .gato .fala{position:absolute;bottom:calc(100% + 4px);left:50%;translate:-50% 0;white-space:nowrap;background:var(--branco);color:var(--acai);border:2px solid var(--acai);border-radius:14px;padding:1px 12px 3px;font-size:21px;line-height:1.25;opacity:0;scale:.7;transform-origin:50% 100%;transition:opacity .2s,scale .3s var(--mola)}
@@ -696,21 +697,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     <defs>
       <clipPath id="oE"><path d="M22 43H47C47 57 41 63 34 63S22 56 22 43Z"/></clipPath>
       <clipPath id="oD"><path d="M53 43H78C78 56 73 63 66 63S53 57 53 43Z"/></clipPath>
+      <clipPath id="oEg"><path d="M20 41H49C49 59 43 65.5 34 65.5S20 58 20 41Z"/></clipPath>
+      <clipPath id="oDg"><path d="M51 41H80C80 58 75 65.5 66 65.5S51 59 51 41Z"/></clipPath>
+      <clipPath id="cG"><path d="M6 100C6 52 18 24 50 24S94 52 94 100Z"/></clipPath>
     </defs>
     <g class="cabeca">
-      <g stroke="#FFF3DA" stroke-width="7" stroke-linejoin="round" fill="#FFF3DA"><path class="orelha oe" d="M14 48L18 6L45 28Z"/><path class="orelha od" d="M86 48L82 6L55 28Z"/><path d="M6 100C6 52 18 24 50 24S94 52 94 100Z"/></g>
-      <g fill="#1D0A31"><path class="orelha oe" d="M14 48L18 6L45 28Z"/><path class="orelha od" d="M86 48L82 6L55 28Z"/><path d="M6 100C6 52 18 24 50 24S94 52 94 100Z"/></g>
-      <path class="orelha oe" d="M21 25L22 15L31 24Z" fill="#F2603C"/><path class="orelha od" d="M79 25L78 15L69 24Z" fill="#F2603C"/>
-      <g clip-path="url(#oE)"><rect x="20" y="40" width="30" height="26" fill="#FFC21A"/><ellipse class="pupila" cx="35" cy="52" rx="5" ry="7" fill="#1D0A31"/></g><rect class="palpebra pe" x="20" y="43" width="30" height="21" fill="#1D0A31"/>
-      <g clip-path="url(#oD)"><rect x="50" y="40" width="30" height="26" fill="#FFC21A"/><ellipse class="pupila" cx="65" cy="52" rx="5" ry="7" fill="#1D0A31"/></g><rect class="palpebra pe" x="50" y="43" width="30" height="21" fill="#1D0A31"/>
-      <g class="focinho"><path class="boca-aberta" d="M41 73Q50 93 59 73Z" fill="#F2603C"/><path d="M44 64Q50 61 56 64Q54 70 50 71Q46 70 44 64Z" fill="#F2603C"/><path d="M39 72Q45 78 50 71Q55 78 61 72" fill="none" stroke="#FFF3DA" stroke-width="2.4" stroke-linecap="round"/></g>
-      <path d="M21 68L4 65M21 74L5 76M79 68L96 65M79 74L95 76" stroke="#FFF3DA" stroke-width="2" stroke-linecap="round"/>
+      <g stroke="#2B1046" stroke-width="6" stroke-linejoin="round" fill="#2B1046"><path class="orelha oe" d="M14 48L18 6L45 28Z"/><path class="orelha od" d="M86 48L82 6L55 28Z"/><path d="M6 100C6 52 18 24 50 24S94 52 94 100Z"/></g>
+      <path class="orelha oe" d="M14 48L18 6L45 28Z" fill="#FFFDF7"/><path class="orelha od" d="M86 48L82 6L55 28Z" fill="#F9C597"/><path d="M6 100C6 52 18 24 50 24S94 52 94 100Z" fill="#FFFDF7"/>
+      <g clip-path="url(#cG)" fill="#F9C597"><path d="M52 20C49 34 48 46 53 56C59 68 76 70 86 62C98 52 96 20 52 20Z"/><path d="M0 74C12 72 20 80 18 96H0Z"/></g>
+      <path class="orelha oe" d="M21 25L22 15L31 24Z" fill="#F7A58F"/><path class="orelha od" d="M79 25L78 15L69 24Z" fill="#F2805F"/>
+      <g class="iris" clip-path="url(#oE)"><rect x="20" y="40" width="30" height="26" fill="#FFC21A"/><ellipse class="pupila" cx="39.5" cy="53" rx="5" ry="7" fill="#2B1046"/></g><path d="M22 43C22 56 27 63 34 63S47 57 47 43" fill="none" stroke="#2B1046" stroke-width="2.4" stroke-linecap="round"/><g clip-path="url(#oEg)"><g class="palpebra pe"><rect x="19" y="34" width="32" height="30" fill="#FFFDF7"/><path class="cilio" d="M20 64h30" stroke="#2B1046" stroke-width="3"/></g></g>
+      <g class="iris" clip-path="url(#oD)"><rect x="50" y="40" width="30" height="26" fill="#FFC21A"/><ellipse class="pupila" cx="61.5" cy="53" rx="5" ry="7" fill="#2B1046"/></g><path d="M53 43C53 57 59 63 66 63S78 56 78 43" fill="none" stroke="#2B1046" stroke-width="2.4" stroke-linecap="round"/><g clip-path="url(#oDg)"><g class="palpebra pe"><rect x="49" y="34" width="32" height="30" fill="#F9C597"/><path class="cilio" d="M50 64h30" stroke="#2B1046" stroke-width="3"/></g></g>
+      <g class="focinho"><path class="boca-aberta" d="M41 73Q50 93 59 73Z" fill="#F2603C"/><path d="M44 65Q50 62 56 65Q54 71 50 72Q46 71 44 65Z" fill="#F2603C"/><path d="M39 73Q45 79 50 72Q55 79 61 73" fill="none" stroke="#2B1046" stroke-width="2.4" stroke-linecap="round"/></g>
+      <path d="M21 69L5 66M21 75L6 77M79 69L95 66M79 75L94 77" stroke="#2B1046" stroke-width="1.8" stroke-linecap="round"/>
     </g>
-    <g fill="#1D0A31" stroke="#FFF3DA" stroke-width="3"><path d="M13 96V86a10 9 0 0120 0V96Z"/><path d="M67 96V86a10 9 0 0120 0V96Z"/></g>
+    <g stroke="#2B1046" stroke-width="3"><path d="M13 96V86a10 9 0 0120 0V96Z" fill="#FFFDF7"/><path d="M67 96V86a10 9 0 0120 0V96Z" fill="#F9C597"/></g>
   </svg></div>
 </div>
 <script>
-// Gatinho espião: só olha, não guarda nem envia nada
+// Arrascaeta, o gatinho espião: só olha, não guarda nem envia nada
 (() => {
   const el = document.getElementById('gato'), fala = el.querySelector('.fala');
   const cabeca = el.querySelector('.cabeca'), focinho = el.querySelector('.focinho');
@@ -749,13 +754,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     const dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height * .55), d = Math.hypot(dx, dy) || 1;
     const f = Math.min(1, d / 160);
     ox += (dx / d * f - ox) * p; oy += (dy / d * f - oy) * p;
-    pupilas.forEach(q => q.setAttribute('transform', 'translate(' + (ox * 6).toFixed(2) + ' ' + (oy * 4).toFixed(2) + ')'));
+    pupilas.forEach(q => q.setAttribute('transform', 'translate(' + (ox * 4).toFixed(2) + ' ' + (oy * 4).toFixed(2) + ')'));
     cabeca.style.transform = 'rotate(' + (ox * 5).toFixed(2) + 'deg)';
     focinho.setAttribute('transform', 'translate(' + (ox * 2).toFixed(2) + ' ' + (oy * 1.5).toFixed(2) + ')');
   }
 
   poe(20);
-  setTimeout(() => { estado('espia', true); acorda(); }, calmo ? 0 : 1800);
+  setTimeout(() => { estado('espia', true); acorda(); setTimeout(() => diz('oi, sou o Arrascaeta!', 2800, true), 500); }, calmo ? 0 : 1800);
   addEventListener('resize', () => poe(x));
 
   if (!toque) addEventListener('mousemove', e => {
