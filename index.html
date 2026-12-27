@@ -44,6 +44,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
   transition:width .35s var(--mola),height .35s var(--mola),margin .35s var(--mola),background .3s;color:#fff;font-weight:700;font-size:14px}
 .cursor span{opacity:0;transition:opacity .2s}
 .cursor.grande{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--acai)}
+.cursor.grande{font-size:14px;line-height:1;letter-spacing:0}
 .cursor.grande span{opacity:1}
 @media (hover:none){.cursor{display:none}}
 
@@ -51,7 +52,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 header{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--bg);transition:transform .5s var(--ease),background-color .8s var(--ease)}
 header.some{transform:translateY(-110%)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px;gap:16px}
-.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px}
 .logo img{width:40px;height:40px;border-radius:8px;object-fit:cover;border:3px solid var(--branco);box-shadow:0 0 0 1.5px var(--acai);transform:rotate(-6deg);transition:transform .4s var(--mola)}
 .logo:hover img{transform:rotate(6deg) scale(1.1)}
 nav{display:flex;gap:8px;flex-wrap:wrap}
@@ -89,7 +90,7 @@ nav a,.menu-cv summary{min-height:44px;display:inline-flex;align-items:center}
   nav{display:none}
   .menu-mais{display:block}
   .fab{display:grid}
-  .logo{font-size:18px;white-space:nowrap}
+  .logo{font-size:16px;white-space:nowrap}
 }
 
 /* Hero: pilha de cartões-postais */
@@ -114,7 +115,7 @@ nav a,.menu-cv summary{min-height:44px;display:inline-flex;align-items:center}
 .postal .foto img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .postal .foto .mao{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:24px}
 .postal .verso{display:flex;flex-direction:column;justify-content:center;border-left:2px dashed rgba(43,16,70,.25);padding-left:clamp(16px,3vw,40px);position:relative}
-.postal h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(26px,3.3vw,44px);line-height:1;letter-spacing:-.03em;margin:0 0 18px;padding-right:clamp(60px,7.5vw,92px)}
+.postal h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(20px,2.1vw,28px);line-height:1;letter-spacing:-.03em;margin:0 0 18px;padding-right:clamp(60px,7.5vw,92px)}
 .postal h1 .l{display:inline-block;overflow:hidden;vertical-align:bottom}
 .postal h1 .l>span{display:inline-block}
 .js .postal h1 .l>span{transform:translateY(110%)}
@@ -149,13 +150,13 @@ nav a,.menu-cv summary{min-height:44px;display:inline-flex;align-items:center}
 
 /* Faixa que corre */
 .faixa{background:var(--acai);color:var(--tucupi);transform:rotate(-2deg);margin:40px -20px;padding:18px 0;overflow:hidden;white-space:nowrap}
-.faixa .trilho{display:inline-flex;gap:40px;animation:corre 30s linear infinite;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,40px)}
+.faixa .trilho{display:inline-flex;gap:40px;animation:corre 30s linear infinite;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(18px,2.1vw,25px)}
 .faixa .trilho span{display:inline-flex;align-items:center;gap:40px}
 .faixa .trilho span::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--coral)}
 @keyframes corre{to{transform:translateX(-50%)}}
 
 /* Títulos com risco feito à mão */
-.titulo{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(28px,8vw,84px);letter-spacing:-.03em;line-height:1;margin:0;position:relative;display:inline-block}
+.titulo{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(22px,4.8vw,50px);letter-spacing:-.03em;line-height:1;margin:0;position:relative;display:inline-block}
 .titulo svg{position:absolute;left:-2%;bottom:-18px;width:104%;height:24px;overflow:visible}
 .titulo path{fill:none;stroke:var(--coral);stroke-width:6;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 1.2s var(--ease) .3s}
 .visto .titulo path,.titulo.visto path{stroke-dashoffset:0}
@@ -194,7 +195,7 @@ nav a,.menu-cv summary{min-height:44px;display:inline-flex;align-items:center}
 .carta:hover .img img{scale:1.06}
 @keyframes boia{0%,100%{transform:translateY(-6px) rotate(-1.4deg)}50%{transform:translateY(7px) rotate(1.4deg)}}
 .carta .tag{display:inline-block;font-weight:700;font-size:14px;border-radius:999px;padding:7px 16px;margin-bottom:22px}
-.carta b{display:block;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(36px,4.4vw,64px);line-height:.95;letter-spacing:-.03em}
+.carta b{display:block;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(24px,2.7vw,39px);line-height:.95;letter-spacing:-.03em}
 .carta.larga b{font-size:clamp(40px,5.4vw,80px)}
 .carta .res{margin:14px 0 22px;font-size:18px;max-width:440px}
 .carta h3{margin:0;font-size:22px}
@@ -210,19 +211,19 @@ nav a,.menu-cv summary{min-height:44px;display:inline-flex;align-items:center}
 
 /* Também fiz: os outros projetos, em tamanho menor */
 .tambem{margin-top:96px}
-.tambem h3{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 24px}
+.tambem h3{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(19px,2.1vw,25px);line-height:1.1;margin:0 0 24px}
 .minis{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .mini{background:var(--papel);color:var(--acai);border-radius:24px;padding:24px;display:flex;flex-direction:column;transition:transform .4s var(--mola)}
 .mini[hidden]{display:none}
 .mini:hover{transform:rotate(-1deg) scale(1.01)}
-.mini h4{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;line-height:1.15;margin:0}
+.mini h4{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;line-height:1.15;margin:0}
 .mini p{margin:0;font-size:16px}
 .mini .tec{font-size:14px;font-weight:700;color:var(--mata);margin:4px 0 12px}
 .mini .links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:auto;padding-top:8px}
 .mini .links a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 @media (max-width:959px){.cartas{grid-template-columns:minmax(0,1fr)}.carta.larga{display:flex}}
 /* No celular o nome acompanha a largura do card: "Rankeada" é uma palavra só e não quebra */
-@media (max-width:599px){.carta b,.carta.larga b{font-size:clamp(20px,calc((100vw - 87px) / 8.4),40px)}}
+@media (max-width:599px){.carta b,.carta.larga b{font-size:clamp(20px,calc((100vw - 87px) / 8.4),29px)}}
 
 /* Sobre */
 #sobre{padding:120px 0}
@@ -247,7 +248,7 @@ nav a,.menu-cv summary{min-height:44px;display:inline-flex;align-items:center}
 
 /* Contato */
 #contato{padding:140px 0 60px;text-align:center}
-.grande{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(48px,10vw,150px);line-height:.92;letter-spacing:-.04em;margin:0}
+.grande{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(34px,6vw,90px);line-height:.92;letter-spacing:-.04em;margin:0}
 .grande .pula{display:inline-block;transition:transform .4s var(--mola)}
 .grande .pula:hover{transform:translateY(-14px) rotate(-6deg);color:var(--tucupi)}
 #contato .mao{display:block;margin-top:28px;font-size:26px;opacity:.85}
@@ -314,8 +315,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .capa .pedra{width:36%;right:auto;left:4%;border-radius:50%;box-shadow:0 0 0 4px #F5C03F,0 18px 30px -8px rgba(0,0,0,.7)}
 .capa .mapa{width:48%;border-radius:10px;border:4px solid #fff;box-shadow:0 18px 30px -8px rgba(0,0,0,.55)}
 .capa .numero{background:var(--tucupi);color:var(--acai);border:3px solid var(--acai);border-radius:16px;padding:10px 16px 12px;box-shadow:5px 6px 0 var(--acai);font-size:15px;font-weight:700;line-height:1.25}
-.capa .numero b{display:block;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(30px,3.2vw,44px);line-height:1.05}
-.mini h4{font-size:clamp(24px,2.2vw,30px)}
+.capa .numero b{display:block;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(20px,2vw,27px);line-height:1.05}
+.mini h4{font-size:clamp(18px,1.5vw,20px)}
 .mini .links a:first-child::after{content:"";position:absolute;inset:0;border-radius:24px}
 .mini .links a+a{position:relative;z-index:1}
 
@@ -324,6 +325,33 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   .capa .print,.capa .frente{transition:none}
   .carta .img img{animation:none}
 }
+
+/* Gatinho espião: fica na borda de baixo e nunca recebe clique */
+.gato{position:fixed;left:0;bottom:0;width:86px;height:79px;z-index:54;pointer-events:none;overflow:visible;transition:opacity .3s}
+.gato .corpo{position:absolute;inset:0;transform:translateY(110%);transition:transform .45s var(--mola)}
+.gato.espia .corpo{transform:translateY(0)}
+.gato.baixo .corpo{transform:translateY(44%)}
+.gato.some .corpo{transform:translateY(115%);transition:transform .22s ease-in}
+.gato svg{display:block;width:100%;height:100%;overflow:visible}
+.gato .cabeca{transition:transform .35s var(--ease);transform-origin:50px 92px}
+.gato .orelha{transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s var(--mola)}
+.gato.atento .oe{transform:rotate(-7deg) scaleY(1.14)}
+.gato.atento .od{transform:rotate(7deg) scaleY(1.14)}
+.gato .palpebra{transition:transform .22s var(--ease)}
+.gato .pe{transform:translateY(-14px)}
+.gato.atento .pe{transform:translateY(-20px)}
+.gato.pisca .pe{transform:translateY(0);transition-duration:.07s}
+.gato.dorme .pe{transform:translateY(-1px);transition-duration:.6s}
+.gato .boca-aberta{opacity:0;transition:opacity .15s}
+.gato.feliz .boca-aberta{opacity:1}
+.gato .fala{position:absolute;bottom:calc(100% + 4px);left:50%;translate:-50% 0;white-space:nowrap;background:var(--branco);color:var(--acai);border:2px solid var(--acai);border-radius:14px;padding:1px 12px 3px;font-size:21px;line-height:1.25;opacity:0;scale:.7;transform-origin:50% 100%;transition:opacity .2s,scale .3s var(--mola)}
+.gato.dir .fala{left:auto;right:0;translate:0 0}
+.gato.esq .fala{left:4px;translate:0 0}
+.gato.fala-on .fala{opacity:1;scale:1}
+.gato.some .fala,.gato.baixo .fala{opacity:0}
+@media (max-width:599px){.gato{width:68px;height:62px}.gato .fala{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.gato *{transition:none!important}}
+@media print{.gato{display:none}}
 </style>
 </head>
 <body>
@@ -659,6 +687,127 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     c.addEventListener('mouseleave', () => cur.classList.remove('grande'));
   });
 
+})();
+</script>
+
+<div class="gato" id="gato" aria-hidden="true">
+  <span class="fala mao"></span>
+  <div class="corpo"><svg viewBox="0 0 100 92">
+    <defs>
+      <clipPath id="oE"><path d="M22 43H47C47 57 41 63 34 63S22 56 22 43Z"/></clipPath>
+      <clipPath id="oD"><path d="M53 43H78C78 56 73 63 66 63S53 57 53 43Z"/></clipPath>
+    </defs>
+    <g class="cabeca">
+      <g stroke="#FFF3DA" stroke-width="7" stroke-linejoin="round" fill="#FFF3DA"><path class="orelha oe" d="M14 48L18 6L45 28Z"/><path class="orelha od" d="M86 48L82 6L55 28Z"/><path d="M6 100C6 52 18 24 50 24S94 52 94 100Z"/></g>
+      <g fill="#1D0A31"><path class="orelha oe" d="M14 48L18 6L45 28Z"/><path class="orelha od" d="M86 48L82 6L55 28Z"/><path d="M6 100C6 52 18 24 50 24S94 52 94 100Z"/></g>
+      <path class="orelha oe" d="M21 25L22 15L31 24Z" fill="#F2603C"/><path class="orelha od" d="M79 25L78 15L69 24Z" fill="#F2603C"/>
+      <g clip-path="url(#oE)"><rect x="20" y="40" width="30" height="26" fill="#FFC21A"/><ellipse class="pupila" cx="35" cy="52" rx="5" ry="7" fill="#1D0A31"/></g><rect class="palpebra pe" x="20" y="43" width="30" height="21" fill="#1D0A31"/>
+      <g clip-path="url(#oD)"><rect x="50" y="40" width="30" height="26" fill="#FFC21A"/><ellipse class="pupila" cx="65" cy="52" rx="5" ry="7" fill="#1D0A31"/></g><rect class="palpebra pe" x="50" y="43" width="30" height="21" fill="#1D0A31"/>
+      <g class="focinho"><path class="boca-aberta" d="M41 73Q50 93 59 73Z" fill="#F2603C"/><path d="M44 64Q50 61 56 64Q54 70 50 71Q46 70 44 64Z" fill="#F2603C"/><path d="M39 72Q45 78 50 71Q55 78 61 72" fill="none" stroke="#FFF3DA" stroke-width="2.4" stroke-linecap="round"/></g>
+      <path d="M21 68L4 65M21 74L5 76M79 68L96 65M79 74L95 76" stroke="#FFF3DA" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g fill="#1D0A31" stroke="#FFF3DA" stroke-width="3"><path d="M13 96V86a10 9 0 0120 0V96Z"/><path d="M67 96V86a10 9 0 0120 0V96Z"/></g>
+  </svg></div>
+</div>
+<script>
+// Gatinho espião: só olha, não guarda nem envia nada
+(() => {
+  const el = document.getElementById('gato'), fala = el.querySelector('.fala');
+  const cabeca = el.querySelector('.cabeca'), focinho = el.querySelector('.focinho');
+  const pupilas = [...el.querySelectorAll('.pupila')];
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const toque = matchMedia('(hover: none)').matches;
+  const estado = (c, on) => el.classList.toggle(c, on);
+  let x = 20, mx = innerWidth / 2, my = innerHeight / 3, ox = 0, oy = 0, mudando = false, tFala, tSono, tDesce, tVolta, ultimaFala = 0;
+
+  function poe(novo) {
+    const larg = el.offsetWidth;
+    x = Math.max(12, Math.min(innerWidth - larg - (innerWidth < 600 ? 88 : 24), novo));
+    el.style.left = x + 'px';
+    estado('dir', x > innerWidth - 230); estado('esq', x < 110);
+  }
+  function diz(t, ms = 1900, ja = false) {
+    if (!ja && Date.now() - ultimaFala < 2500) return;
+    ultimaFala = Date.now();
+    fala.textContent = t; estado('fala-on', true);
+    clearTimeout(tFala); tFala = setTimeout(() => estado('fala-on', false), ms);
+  }
+  // Some, muda de lugar e reaparece
+  function muda(novo, espera = 260) {
+    if (mudando || calmo) return;
+    mudando = true; estado('some', true); estado('fala-on', false);
+    setTimeout(() => { poe(novo); estado('some', false); mudando = false; }, espera);
+  }
+  function acorda() {
+    if (el.classList.contains('dorme')) { estado('dorme', false); diz('hã? tô acordado!', 1600, true); }
+    clearTimeout(tSono);
+    tSono = setTimeout(() => { estado('atento', false); estado('dorme', true); diz('zzz…', 4000, true); }, 14000);
+  }
+  function olha(px, py) { mx = px; my = py; if (calmo) mira(1); }
+  function mira(p) {
+    const r = el.getBoundingClientRect();
+    const dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height * .55), d = Math.hypot(dx, dy) || 1;
+    const f = Math.min(1, d / 160);
+    ox += (dx / d * f - ox) * p; oy += (dy / d * f - oy) * p;
+    pupilas.forEach(q => q.setAttribute('transform', 'translate(' + (ox * 6).toFixed(2) + ' ' + (oy * 4).toFixed(2) + ')'));
+    cabeca.style.transform = 'rotate(' + (ox * 5).toFixed(2) + 'deg)';
+    focinho.setAttribute('transform', 'translate(' + (ox * 2).toFixed(2) + ' ' + (oy * 1.5).toFixed(2) + ')');
+  }
+
+  poe(20);
+  setTimeout(() => { estado('espia', true); acorda(); }, calmo ? 0 : 1800);
+  addEventListener('resize', () => poe(x));
+
+  if (!toque) addEventListener('mousemove', e => {
+    olha(e.clientX, e.clientY); acorda();
+    const r = el.getBoundingClientRect(), centro = x + r.width / 2;
+    // Chegou perto demais: foge para o outro lado
+    if (Math.abs(e.clientX - centro) < 60 && e.clientY > innerHeight - 100) {
+      clearTimeout(tVolta);
+      muda(centro > innerWidth / 2 ? centro - 420 : centro + 380, 700);
+      return;
+    }
+    // A pessoa parou longe: vai espiar mais de perto
+    clearTimeout(tVolta);
+    if (Math.abs(e.clientX - centro) > innerWidth * .38) tVolta = setTimeout(() => muda(mx + (mx > centro ? -190 : 110)), 900);
+  }, { passive: true });
+
+  // O que está sob o mouse (ou sob o dedo)
+  const alvo = 'a,button,summary,.carta,.mini';
+  function reage(t) {
+    const c = t && t.closest(alvo);
+    estado('atento', !!c);
+    if (!c) return;
+    const projeto = c.closest('.carta,.mini');
+    if (projeto) { const n = projeto.querySelector('b,h4'); if (n) diz('hmm, ' + n.textContent.trim() + '…'); }
+    else if (c.closest('.menu-cv,.menu-mais')) diz('o currículo!');
+    else if (c.closest('#contato') || c.matches('.cta,.fab')) diz('manda mensagem!');
+  }
+  let atual = null;
+  addEventListener('mouseover', e => { const c = e.target.closest(alvo); if (c !== atual) { atual = c; reage(e.target); } });
+  addEventListener('pointerdown', e => {
+    olha(e.clientX, e.clientY); acorda();
+    if (e.pointerType !== 'mouse') reage(e.target);
+    estado('pisca', true); setTimeout(() => estado('pisca', false), 150);
+  }, { passive: true });
+
+  // Rolando: abaixa e só os olhos acompanham
+  let y0 = scrollY;
+  addEventListener('scroll', () => {
+    acorda();
+    if (toque) olha(innerWidth / 2, scrollY > y0 ? innerHeight * 1.3 : 0);
+    y0 = scrollY;
+    if (!calmo) estado('baixo', true);
+    clearTimeout(tDesce); tDesce = setTimeout(() => { estado('baixo', false); if (toque) olha(innerWidth / 2, innerHeight / 3); }, 260);
+  }, { passive: true });
+
+  new IntersectionObserver(es => es.forEach(e => estado('feliz', e.isIntersecting)), { threshold: .35 }).observe(document.getElementById('contato'));
+  addEventListener('copy', () => diz('copiou, eu vi!', 2000, true));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) diz('voltou!', 1800, true); });
+
+  if (calmo) return mira(1);
+  (function pisca() { setTimeout(() => { estado('pisca', true); setTimeout(() => estado('pisca', false), 130); pisca(); }, 2600 + Math.random() * 3800); })();
+  (function anda() { if (!el.classList.contains('dorme')) mira(.14); requestAnimationFrame(anda); })();
 })();
 </script>
 </body>
