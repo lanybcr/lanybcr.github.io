@@ -343,6 +343,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .gato.atento .pe{transform:translateY(-20px)}
 .gato.pisca .pe{transform:translateY(-7px);transition-duration:.07s}
 .gato.dorme .pe{transform:translateY(-7px);transition-duration:.6s}
+/* No celular o toque nele é carinho: não rola a página nem clica no que está atrás */
+@media (hover:none){.gato.espia:not(.some){pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.gato .fala,.gato .coracao{pointer-events:none}}
+/* Muito carinho: deita */
+.gato .tronco{transform:translateY(110px);visibility:hidden;transition:transform .7s var(--ease),visibility 0s .7s}
+.gato.deitado .tronco{transform:none;visibility:visible;transition:transform .7s var(--ease),visibility 0s}
+.gato .pousa{transform-origin:50px 92px;transition:transform .7s var(--ease)}
+.gato.deitado .pousa{transform:translateY(11px) rotate(var(--tomba,-9deg))}
+.gato .rabo{transform-origin:168px 88px}
+.gato.deitado .rabo{animation:rabo 1.5s ease-in-out infinite alternate}
+@keyframes rabo{from{transform:rotate(-7deg)}to{transform:rotate(12deg)}}
 /* Carinho: olhos fechados, tremidinha de ronronar e corações */
 .gato.ronrona .pe{transform:translateY(-7px);transition-duration:.35s}
 .gato.ronrona .iris,.gato.ronrona .cilio{opacity:0}
@@ -710,7 +720,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       <clipPath id="oDg"><path d="M51 41H80C80 58 75 65.5 66 65.5S51 59 51 41Z"/></clipPath>
       <clipPath id="cG"><path d="M6 100C6 52 18 24 50 24S94 52 94 100Z"/></clipPath>
     </defs>
-    <g class="cabeca">
+    <g class="lado"><g class="tronco" stroke="#2B1046" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <g class="rabo" fill="none"><path d="M164 90C190 92 202 76 192 62C187 55 179 60 183 67" stroke-width="15"/><path d="M164 90C190 92 202 76 192 62C187 55 179 60 183 67" stroke="#F9C597" stroke-width="9"/></g>
+      <path d="M52 100C52 60 82 46 116 47C156 48 176 68 176 100Z" fill="#FFFDF7"/>
+      <path d="M104 48.5C108 66 126 74 142 68C150 65 154 60 153 56C142 49 122 47 104 48.5Z" fill="#F9C597" stroke="none"/>
+      <path d="M138 98C134 80 148 72 160 78" fill="none"/>
+      <path d="M124 98V94a9 8 0 019-8h16a9 8 0 019 8V98Z" fill="#FFFDF7"/>
+    </g></g>
+    <g class="pousa"><g class="cabeca">
       <g stroke="#2B1046" stroke-width="6" stroke-linejoin="round" fill="#2B1046"><path class="orelha oe" d="M14 48L18 6L45 28Z"/><path class="orelha od" d="M86 48L82 6L55 28Z"/><path d="M6 100C6 52 18 24 50 24S94 52 94 100Z"/></g>
       <path class="orelha oe" d="M14 48L18 6L45 28Z" fill="#FFFDF7"/><path class="orelha od" d="M86 48L82 6L55 28Z" fill="#F9C597"/><path d="M6 100C6 52 18 24 50 24S94 52 94 100Z" fill="#FFFDF7"/>
       <g clip-path="url(#cG)" fill="#F9C597"><path d="M52 20C49 34 48 46 53 56C59 68 76 70 86 62C98 52 96 20 52 20Z"/><path d="M0 74C12 72 20 80 18 96H0Z"/></g>
@@ -719,6 +736,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       <g class="iris" clip-path="url(#oD)"><rect x="50" y="40" width="30" height="26" fill="#FFC21A"/><ellipse class="pupila" cx="61.5" cy="53" rx="5" ry="7" fill="#2B1046"/></g><path d="M53 43C53 57 59 63 66 63S78 56 78 43" fill="none" stroke="#2B1046" stroke-width="2.4" stroke-linecap="round"/><g clip-path="url(#oDg)"><g class="palpebra pe"><rect x="49" y="34" width="32" height="30" fill="#F9C597"/><path class="cilio" d="M50 64h30" stroke="#2B1046" stroke-width="3"/></g></g>
       <g class="focinho"><path class="boca-aberta" d="M41 73Q50 93 59 73Z" fill="#F2603C"/><path d="M44 65Q50 62 56 65Q54 71 50 72Q46 71 44 65Z" fill="#F2603C"/><path d="M39 73Q45 79 50 72Q55 79 61 73" fill="none" stroke="#2B1046" stroke-width="2.4" stroke-linecap="round"/></g>
       <path d="M21 69L5 66M21 75L6 77M79 69L95 66M79 75L94 77" stroke="#2B1046" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
     </g>
     <g stroke="#2B1046" stroke-width="3"><path d="M13 96V86a10 9 0 0120 0V96Z" fill="#FFFDF7"/><path d="M67 96V86a10 9 0 0120 0V96Z" fill="#F9C597"/></g>
   </svg></div>
@@ -732,7 +750,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const toque = matchMedia('(hover: none)').matches;
   const estado = (c, on) => el.classList.toggle(c, on);
-  let x = 20, mx = innerWidth / 2, my = innerHeight / 3, ox = 0, oy = 0, mudando = false, tFala, tSono, tDesce, tVolta, ultimaFala = 0;
+  let x = 20, mx = innerWidth / 2, my = innerHeight / 3, ox = 0, oy = 0, mudando = false, tFala, tSono, tDesce, tVolta, ultimaFala = 0, deitado = false;
 
   function poe(novo) {
     const larg = el.offsetWidth;
@@ -748,7 +766,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   }
   // Some, muda de lugar e reaparece
   function muda(novo, espera = 260) {
-    if (mudando || calmo) return;
+    if (mudando || calmo || deitado) return;
     mudando = true; estado('some', true); estado('fala-on', false);
     setTimeout(() => { poe(novo); estado('some', false); mudando = false; }, espera);
   }
@@ -769,7 +787,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   }
 
   // Carinho: no começo foge; a cada tentativa confia mais e fica por mais tempo
-  let tentativas = 0, afagos = 0, junto = false, percurso = 0, px = 0, py = 0, tChega;
+  let tentativas = 0, afagos = 0, junto = false, percurso = 0, total = 0, px = 0, py = 0, tChega, tLevanta;
   function aceita() {
     tentativas++;
     if (calmo) return true;
@@ -791,20 +809,57 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     solta();
     muda(centro > innerWidth / 2 ? centro - 420 : centro + 380, 700);
   }
-  function solta() { junto = false; clearTimeout(tChega); estado('ronrona', false); }
+  function solta() {
+    junto = false; clearTimeout(tChega); estado('ronrona', false);
+    if (deitado) { clearTimeout(tLevanta); tLevanta = setTimeout(levanta, 6000); }
+  }
+  // Muito carinho: deita para o lado que tiver espaço e só levanta um tempo depois de a pessoa parar
+  function deita() {
+    deitado = true; clearTimeout(tChega);
+    const larg = el.offsetWidth, corpo = larg * 1.05, dock = innerWidth >= 600 && document.querySelector('.dock');
+    let fim = innerWidth - (innerWidth < 600 ? 80 : 20);
+    if (dock) { const d = dock.getBoundingClientRect(); if (d.left > x) fim = Math.min(fim, d.left); }
+    const esquerda = x + larg + corpo > fim && x - corpo > 0;
+    el.querySelector('.lado').setAttribute('transform', esquerda ? 'translate(100 0) scale(-1 1)' : '');
+    el.style.setProperty('--tomba', esquerda ? '9deg' : '-9deg');
+    estado('deitado', true); diz('aaah… que carinho bom', 3200, true);
+  }
+  function levanta() { deitado = false; total = 0; estado('deitado', false); }
+  function conta(d) {
+    percurso += d; total += d;
+    if (percurso > 90 && !calmo) { percurso = 0; coracao(); }
+    if (total > 8000 && !deitado) deita();
+  }
   function afaga(e) {
     if (!junto) {
-      if (!aceita()) return foge();
-      junto = true; afagos++; percurso = 0; px = e.clientX; py = e.clientY;
-      estado('ronrona', true); diz(afagos > 3 ? 'rrrr… não para!' : 'rrrr… rrrr…', 2600, true);
+      if (!deitado && !aceita()) return foge();
+      clearTimeout(tLevanta);
+      junto = true; if (!deitado) afagos++; percurso = 0; px = e.clientX; py = e.clientY;
+      estado('ronrona', true); if (!deitado) diz(afagos > 3 ? 'rrrr… não para!' : 'rrrr… rrrr…', 2600, true);
       if (!calmo) coracao();
       // Nas primeiras vezes cansa logo; da quarta em diante fica o quanto a pessoa quiser
-      if (afagos < 4 && !calmo) tChega = setTimeout(() => { foge(); setTimeout(() => diz('chega por hoje!', 1800, true), 900); }, 2500 + afagos * 2500);
+      if (afagos < 4 && !calmo && !deitado) tChega = setTimeout(() => { foge(); setTimeout(() => diz('chega por hoje!', 1800, true), 900); }, 2500 + afagos * 2500);
     }
-    percurso += Math.hypot(e.clientX - px, e.clientY - py); px = e.clientX; py = e.clientY;
-    if (percurso > 90 && !calmo) { percurso = 0; coracao(); }
+    conta(Math.min(60, Math.hypot(e.clientX - px, e.clientY - py))); px = e.clientX; py = e.clientY;
   }
-  document.addEventListener('mouseleave', solta);
+  if (!toque) document.addEventListener('mouseleave', () => { if (junto) solta(); });
+  // No celular: tocar ou esfregar o dedo nele
+  else {
+    let dedo = false, tLarga;
+    el.addEventListener('pointerdown', e => {
+      if (mudando) return;
+      clearTimeout(tLarga);
+      if (junto) { px = e.clientX; py = e.clientY; conta(100); }
+      afaga(e); dedo = junto;
+    });
+    el.addEventListener('pointermove', e => {
+      if (!dedo || !junto || mudando) return;
+      olha(e.clientX, e.clientY); acorda(); afaga(e);
+    });
+    const larga = () => { if (!dedo) return; dedo = false; clearTimeout(tLarga); tLarga = setTimeout(() => { if (junto) solta(); }, 1800); };
+    el.addEventListener('pointerup', larga);
+    el.addEventListener('pointercancel', larga);
+  }
 
   poe(20);
   setTimeout(() => { estado('espia', true); acorda(); setTimeout(() => diz('oi, sou o Arrascaeta!', 2800, true), 500); }, calmo ? 0 : 1800);
@@ -815,7 +870,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     const r = el.getBoundingClientRect(), centro = x + r.width / 2;
     // Chegou perto: foge ou aceita carinho
     if (mudando) return;
-    if (Math.abs(e.clientX - centro) < 60 && e.clientY > innerHeight - 100) {
+    if (Math.abs(e.clientX - centro) < (deitado ? 140 : 60) && e.clientY > innerHeight - 100) {
       clearTimeout(tVolta);
       afaga(e);
       return;
