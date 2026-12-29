@@ -352,6 +352,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .gato.deitado .pousa{transform:translateY(11px) rotate(var(--tomba,-9deg))}
 .gato .rabo{transform-origin:168px 88px}
 .gato.deitado .rabo{animation:rabo 1.5s ease-in-out infinite alternate}
+/* Mexeram no rabo: orelha baixa, olho aberto, rabo nervoso; se insistir, morde */
+.gato.irritado .pe{transform:translateY(-18px)}
+.gato.irritado .oe{transform:rotate(-24deg) scaleY(.8)}
+.gato.irritado .od{transform:rotate(24deg) scaleY(.8)}
+.gato.irritado.deitado .rabo{animation-duration:.22s}
+.gato.irritado .orelha[d^="M21"],.gato.irritado .orelha[d^="M79"]{opacity:0}
+.gato .patas{transition:transform .15s}
+.gato.morde .patas{transform:translateY(24px)}
+.gato .presas{opacity:0}
+.gato.morde .presas,.gato.morde .boca-aberta{opacity:1}
+.gato.morde.deitado .pousa{transform:translate(calc(var(--lado,1) * 34px),0) rotate(calc(var(--lado,1) * 10deg));transition:transform .13s ease-in}
+/* Depois da mordida volta acanhado, só com os olhos de fora */
+.gato.timido .corpo{transform:translateY(38%)}
+.gato.timido.some .corpo{transform:translateY(115%)}
 @keyframes rabo{from{transform:rotate(-7deg)}to{transform:rotate(12deg)}}
 /* Carinho: olhos fechados, tremidinha de ronronar e corações */
 .gato.ronrona .pe{transform:translateY(-7px);transition-duration:.35s}
@@ -734,11 +748,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       <path class="orelha oe" d="M21 25L22 15L31 24Z" fill="#F7A58F"/><path class="orelha od" d="M79 25L78 15L69 24Z" fill="#F2805F"/>
       <g class="iris" clip-path="url(#oE)"><rect x="20" y="40" width="30" height="26" fill="#FFC21A"/><ellipse class="pupila" cx="39.5" cy="53" rx="5" ry="7" fill="#2B1046"/></g><path d="M22 43C22 56 27 63 34 63S47 57 47 43" fill="none" stroke="#2B1046" stroke-width="2.4" stroke-linecap="round"/><g clip-path="url(#oEg)"><g class="palpebra pe"><rect x="19" y="34" width="32" height="30" fill="#FFFDF7"/><path class="cilio" d="M20 64h30" stroke="#2B1046" stroke-width="3"/></g></g>
       <g class="iris" clip-path="url(#oD)"><rect x="50" y="40" width="30" height="26" fill="#FFC21A"/><ellipse class="pupila" cx="61.5" cy="53" rx="5" ry="7" fill="#2B1046"/></g><path d="M53 43C53 57 59 63 66 63S78 56 78 43" fill="none" stroke="#2B1046" stroke-width="2.4" stroke-linecap="round"/><g clip-path="url(#oDg)"><g class="palpebra pe"><rect x="49" y="34" width="32" height="30" fill="#F9C597"/><path class="cilio" d="M50 64h30" stroke="#2B1046" stroke-width="3"/></g></g>
-      <g class="focinho"><path class="boca-aberta" d="M41 73Q50 93 59 73Z" fill="#F2603C"/><path d="M44 65Q50 62 56 65Q54 71 50 72Q46 71 44 65Z" fill="#F2603C"/><path d="M39 73Q45 79 50 72Q55 79 61 73" fill="none" stroke="#2B1046" stroke-width="2.4" stroke-linecap="round"/></g>
+      <g class="focinho"><path class="boca-aberta" d="M41 73Q50 93 59 73Z" fill="#F2603C"/><path class="presas" d="M43 74L45.5 81L48 75ZM52 75L54.5 81L57 74Z" fill="#FFFDF7" stroke="#2B1046" stroke-width=".8"/><path d="M44 65Q50 62 56 65Q54 71 50 72Q46 71 44 65Z" fill="#F2603C"/><path d="M39 73Q45 79 50 72Q55 79 61 73" fill="none" stroke="#2B1046" stroke-width="2.4" stroke-linecap="round"/></g>
       <path d="M21 69L5 66M21 75L6 77M79 69L95 66M79 75L94 77" stroke="#2B1046" stroke-width="1.8" stroke-linecap="round"/>
     </g>
     </g>
-    <g stroke="#2B1046" stroke-width="3"><path d="M13 96V86a10 9 0 0120 0V96Z" fill="#FFFDF7"/><path d="M67 96V86a10 9 0 0120 0V96Z" fill="#F9C597"/></g>
+    <g class="patas" stroke="#2B1046" stroke-width="3"><path d="M13 96V86a10 9 0 0120 0V96Z" fill="#FFFDF7"/><path d="M67 96V86a10 9 0 0120 0V96Z" fill="#F9C597"/></g>
   </svg></div>
 </div>
 <script>
@@ -787,7 +801,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   }
 
   // Carinho: no começo foge; a cada tentativa confia mais e fica por mais tempo
-  let tentativas = 0, afagos = 0, junto = false, percurso = 0, total = 0, px = 0, py = 0, tChega, tLevanta;
+  let tentativas = 0, afagos = 0, junto = false, percurso = 0, total = 0, px = 0, py = 0, tChega, tLevanta, tRabo, tTimido, mordendo = false;
   function aceita() {
     tentativas++;
     if (calmo) return true;
@@ -810,7 +824,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     muda(centro > innerWidth / 2 ? centro - 420 : centro + 380, 700);
   }
   function solta() {
-    junto = false; clearTimeout(tChega); estado('ronrona', false);
+    junto = false; clearTimeout(tChega); largaRabo(); estado('ronrona', false);
     if (deitado) { clearTimeout(tLevanta); tLevanta = setTimeout(levanta, 6000); }
   }
   // Muito carinho: deita para o lado que tiver espaço e só levanta um tempo depois de a pessoa parar
@@ -822,24 +836,49 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     const esquerda = x + larg + corpo > fim && x - corpo > 0;
     el.querySelector('.lado').setAttribute('transform', esquerda ? 'translate(100 0) scale(-1 1)' : '');
     el.style.setProperty('--tomba', esquerda ? '9deg' : '-9deg');
-    estado('deitado', true); diz('aaah… que carinho bom', 3200, true);
+    el.style.setProperty('--lado', esquerda ? -1 : 1);
+    estado('deitado', true);
+  }
+  // Rabo: um pouco ele tolera; por muito tempo, morde, foge e perde a confiança
+  function noRabo(e) {
+    const r = el.querySelector('.rabo').getBoundingClientRect();
+    return e.clientX > r.left - 4 && e.clientX < r.right + 8 && e.clientY > r.top - 10;
+  }
+  function largaRabo() { clearTimeout(tRabo); tRabo = 0; if (!mordendo) estado('irritado', false); }
+  function morde() {
+    mordendo = true; clearTimeout(tLevanta); estado('morde', true); diz('nhac!', 800, true);
+    setTimeout(() => {
+      mordendo = false; estado('morde', false);
+      levanta(); foge();
+      tentativas = 0; afagos = 0;
+      if (calmo) return;
+      setTimeout(() => estado('timido', true), 300);
+      clearTimeout(tTimido); tTimido = setTimeout(() => estado('timido', false), 6000);
+    }, 800);
   }
   function levanta() { deitado = false; total = 0; estado('deitado', false); }
   function conta(d) {
     percurso += d; total += d;
-    if (percurso > 90 && !calmo) { percurso = 0; coracao(); }
-    if (total > 8000 && !deitado) deita();
+    if (percurso > 90 && !calmo) { percurso = 0; coracao(); diz('rrrr…', 1800, true); }
+    if (total > 3500 && !deitado) deita();
   }
   function afaga(e) {
+    if (mordendo) return;
     if (!junto) {
       if (!deitado && !aceita()) return foge();
       clearTimeout(tLevanta);
       junto = true; if (!deitado) afagos++; percurso = 0; px = e.clientX; py = e.clientY;
-      estado('ronrona', true); if (!deitado) diz(afagos > 3 ? 'rrrr… não para!' : 'rrrr… rrrr…', 2600, true);
+      estado('ronrona', true); diz('rrrr…', 1800, true);
       if (!calmo) coracao();
       // Nas primeiras vezes cansa logo; da quarta em diante fica o quanto a pessoa quiser
       if (afagos < 4 && !calmo && !deitado) tChega = setTimeout(() => { foge(); setTimeout(() => diz('chega por hoje!', 1800, true), 900); }, 2500 + afagos * 2500);
     }
+    if (deitado && noRabo(e)) {
+      px = e.clientX; py = e.clientY;
+      if (!tRabo) { estado('ronrona', false); estado('irritado', true); estado('fala-on', false); tRabo = setTimeout(morde, 1800); }
+      return;
+    }
+    if (tRabo) { largaRabo(); estado('ronrona', true); }
     conta(Math.min(60, Math.hypot(e.clientX - px, e.clientY - py))); px = e.clientX; py = e.clientY;
   }
   if (!toque) document.addEventListener('mouseleave', () => { if (junto) solta(); });
@@ -856,7 +895,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       if (!dedo || !junto || mudando) return;
       olha(e.clientX, e.clientY); acorda(); afaga(e);
     });
-    const larga = () => { if (!dedo) return; dedo = false; clearTimeout(tLarga); tLarga = setTimeout(() => { if (junto) solta(); }, 1800); };
+    const larga = () => { if (!dedo) return; dedo = false; largaRabo(); clearTimeout(tLarga); tLarga = setTimeout(() => { if (junto) solta(); }, 1800); };
     el.addEventListener('pointerup', larga);
     el.addEventListener('pointercancel', larga);
   }
@@ -875,7 +914,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       afaga(e);
       return;
     }
-    if (junto) solta();
+    if (junto && !mordendo) solta();
     // A pessoa parou longe: vai espiar mais de perto
     clearTimeout(tVolta);
     if (Math.abs(e.clientX - centro) > innerWidth * .38) tVolta = setTimeout(() => muda(mx + (mx > centro ? -190 : 110)), 900);
